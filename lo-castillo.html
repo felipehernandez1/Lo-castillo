@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Centro Comercial Lo Castillo — Boutiques, joyería, moda y gastronomía en el corazón de Vitacura, Santiago. Desde 1982.">
+<title>Lo Castillo — Vitacura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   LO CASTILLO · Design System v1.0
+   Candelaria Goyenechea 3820, Vitacura
+   ══════════════════════════════════════════ */
+
+:root {
+  --carbon:        #1c1814;
+  --carbon-2:      #2a2520;
+  --carbon-3:      #3a3028;
+  --gold:          #c9a84c;
+  --gold-light:    #e8d5a3;
+  --gold-pale:     #f5f0e4;
+  --ivory:         #faf8f4;
+  --ivory-2:       #f0ece4;
+  --stone:         #8a7e72;
+  --stone-light:   #c4b9ac;
+  --stone-pale:    #e8e2d8;
+  --white:         #ffffff;
+
+  --font-display:  'Cormorant Garamond', Georgia, serif;
+  --font-ui:       'Inter', system-ui, -apple-system, sans-serif;
+
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--carbon);
+  background: var(--ivory);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── UTILITIES ──────────────────────────── */
+
+.serif       { font-family: var(--font-display); }
+.eyebrow     { font-size: 9px; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold); }
+.sr-only     { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+.section-divider {
+  width: 32px;
+  height: 0.5px;
+  background: var(--gold);
+  margin: 12px auto 0;
+}
+
+/* ══════════════════════════════════════════
+   ANNOUNCEMENT BAR
+   ══════════════════════════════════════════ */
+
+.announce {
+  background: var(--carbon);
+  color: var(--gold-light);
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.announce span {
+  color: var(--gold);
+  margin: 0 10px;
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+   ══════════════════════════════════════════ */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ivory);
+  border-bottom: 0.5px solid var(--stone-pale);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 40px;
+  height: 68px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-decoration: none;
+  transition: color 0.2s;
+  padding-bottom: 2px;
+  border-bottom: 0.5px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--carbon);
+  border-bottom-color: var(--gold);
+}
+
+.nav-logo {
+  text-align: center;
+}
+
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--carbon);
+  text-decoration: none;
+  display: block;
+}
+
+.nav-logo-sub {
+  font-size: 8px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 3px;
+}
+
+.nav-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--stone);
+  font-size: 17px;
+  padding: 4px;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.nav-icon:hover { color: var(--carbon); }
+
+/* ══════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════ */
+
+.hero {
+  position: relative;
+  height: 92vh;
+  min-height: 580px;
+  max-height: 860px;
+  background: var(--carbon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Espiral decorativa SVG — la firma visual */
+.hero-spiral {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.hero-spiral svg {
+  width: 70%;
+  max-width: 600px;
+  height: auto;
+}
+
+/* Líneas de cuadrícula sutil */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+
+/* Velo central con resplandor de marfil */
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%,
+    rgba(28,24,20,0) 0%,
+    rgba(28,24,20,0.55) 100%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 24px;
+  max-width: 720px;
+}
+
+.hero-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 22px;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.3s forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 7vw, 82px);
+  font-weight: 300;
+  line-height: 1.06;
+  color: var(--ivory-2);
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeUp 1s var(--ease-out) 0.5s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.7s forwards;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.9s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--carbon);
+  background: var(--gold);
+  border: none;
+  padding: 14px 30px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory-2);
+  background: transparent;
+  border: 0.5px solid rgba(201,168,76,0.5);
+  padding: 14px 30px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.08);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--stone);
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.hero-scroll-line {
+  width: 0.5px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+  50%       { opacity: 1;   transform: scaleY(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Stats strip below hero */
+.hero-stats {
+  background: var(--carbon-2);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 0.5px solid var(--carbon-3);
+}
+
+.stat-item {
+  padding: 20px 24px;
+  text-align: center;
+  border-right: 0.5px solid var(--carbon-3);
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-top: 5px;
+}
+
+/* ══════════════════════════════════════════
+   TICKER
+   ══════════════════════════════════════════ */
+
+.ticker {
+  background: var(--gold-pale);
+  padding: 11px 0;
+  overflow: hidden;
+  border-bottom: 0.5px solid var(--stone-pale);
+}
+
+.ticker-track {
+  display: flex;
+  gap: 0;
+  animation: ticker 30s linear infinite;
+  width: max-content;
+}
+
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 28px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ticker-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ══════════════════════════════════════════
+   SECTION WRAPPER
+   ══════════════════════════════════════════ */
+
+.section {
+  padding: 72px 40px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-top: 10px;
+}
+
+/* ══════════════════════════════════════════
+   UNIVERSOS
+   ══════════════════════════════════════════ */
+
+.universos {
+  background: var(--white);
+}
+
+.universos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--stone-pale);
+  border: 1px solid var(--stone-pale);
+}
+
+.universe-card {
+  background: var(--white);
+  padding: 36px 28px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.22s;
+}
+
+.universe-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1.5px;
+  background: var(--gold);
+  transform: translateX(-50%);
+  transition: width 0.35s var(--ease-out);
+}
+
+.universe-card:hover { background: var(--ivory); }
+.universe-card:hover::after { width: 100%; }
+
+.universe-icon {
+  font-size: 26px;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: block;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.universe-card:hover .universe-icon {
+  transform: translateY(-3px);
+}
+
+.universe-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 300;
+  margin-bottom: 5px;
+  color: var(--carbon);
+}
+
+.universe-count {
+  font-size: 10px;
+  color: var(--stone);
+  letter-spacing: 0.12em;
+}
+
+/* ══════════════════════════════════════════
+   EDITORIAL DOBLE
+   ══════════════════════════════════════════ */
+
+.editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ed-card {
+  padding: 56px 48px;
+  border-right: 0.5px solid var(--stone-pale);
+  position: relative;
+  overflow: hidden;
+}
+
+.ed-card:last-child { border-right: none; }
+
+.ed-card-dark {
+  background: var(--carbon);
+}
+
+.ed-year {
+  font-family: var(--font-display);
+  font-size: 80px;
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(201,168,76,0.18);
+  margin-bottom: 12px;
+}
+
+.ed-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.ed-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+
+.ed-card-dark .ed-title { color: var(--ivory-2); }
+
+.ed-body {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--stone);
+  margin-bottom: 24px;
+}
+
+.ed-card-dark .ed-body { color: var(--stone); }
+
+.ed-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  transition: gap 0.2s;
+}
+
+.ed-link:hover { gap: 12px; }
+
+/* ══════════════════════════════════════════
+   TIENDAS DESTACADAS
+   ══════════════════════════════════════════ */
+
+.tiendas {
+  background: var(--ivory);
+}
+
+.tiendas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--stone-pale);
+  border: 1px solid var(--stone-pale);
+}
+
+.tienda-card {
+  background: var(--ivory);
+  padding: 26px 22px;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+}
+
+.tienda-card:hover { background: var(--white); }
+
+.tienda-cat {
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 7px;
+}
+
+.tienda-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 300;
+  margin-bottom: 5px;
+  color: var(--carbon);
+}
+
+.tienda-desc {
+  font-size: 12px;
+  color: var(--stone);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.tienda-local {
+  font-size: 10px;
+  color: var(--stone-light);
+  letter-spacing: 0.1em;
+}
+
+.tiendas-footer {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* ══════════════════════════════════════════
+   EVENTOS
+   ══════════════════════════════════════════ */
+
+.eventos {
+  background: var(--white);
+}
+
+.eventos-list {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.evento-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 0.5px solid var(--stone-pale);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.evento-item:first-child { border-top: 0.5px solid var(--stone-pale); }
+
+.evento-item:hover .evento-title { color: var(--gold); }
+
+.evento-date {
+  background: var(--gold-pale);
+  padding: 10px 8px;
+  text-align: center;
+  border-radius: 3px;
+}
+
+.evento-day {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--carbon);
+  line-height: 1;
+}
+
+.evento-month {
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+.evento-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--carbon);
+  transition: color 0.2s;
+  margin-bottom: 3px;
+}
+
+.evento-cat {
+  font-size: 11px;
+  color: var(--stone);
+  letter-spacing: 0.08em;
+}
+
+.evento-arrow {
+  font-size: 16px;
+  color: var(--stone-light);
+}
+
+/* ══════════════════════════════════════════
+   BARRIO STRIP
+   ══════════════════════════════════════════ */
+
+.barrio {
+  background: var(--carbon);
+  padding: 64px 40px;
+  text-align: center;
+}
+
+.barrio-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 300;
+  color: var(--ivory-2);
+  margin: 12px 0 16px;
+  line-height: 1.1;
+}
+
+.barrio-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.barrio-body {
+  font-size: 14px;
+  color: var(--stone);
+  max-width: 560px;
+  margin: 0 auto 32px;
+  line-height: 1.8;
+}
+
+.barrio-tags {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.barrio-tag {
+  border: 0.5px solid var(--carbon-3);
+  padding: 8px 18px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+  border-radius: 20px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.barrio-tag:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+/* ══════════════════════════════════════════
+   VISITA / MAPA
+   ══════════════════════════════════════════ */
+
+.visita {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.visita-map {
+  background: var(--stone-pale);
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--stone);
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Espiral decorativa minimalista para el placeholder del mapa */
+.visita-map svg {
+  position: absolute;
+  opacity: 0.15;
+  width: 240px;
+}
+
+.visita-map:hover { background: #ddd6ca; }
+
+.visita-map-label {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.visita-map-label i {
+  font-size: 28px;
+  color: var(--gold);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.visita-map-label span {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  display: block;
+  color: var(--stone);
+}
+
+.visita-info {
+  padding: 52px 48px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.visita-address {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--carbon);
+}
+
+.visita-hours {
+  font-size: 13px;
+  color: var(--stone);
+  line-height: 2;
+}
+
+.visita-hours strong {
+  font-weight: 500;
+  color: var(--carbon);
+  min-width: 100px;
+  display: inline-block;
+}
+
+.visita-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border: 0.5px solid var(--stone-pale);
+  padding: 12px 22px;
+  align-self: flex-start;
+  transition: border-color 0.2s;
+}
+
+.visita-cta:hover { border-color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   NEWSLETTER
+   ══════════════════════════════════════════ */
+
+.newsletter {
+  background: var(--gold-pale);
+  padding: 56px 40px;
+  text-align: center;
+  border-top: 0.5px solid var(--stone-pale);
+}
+
+.newsletter-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  margin: 10px 0 8px;
+}
+
+.newsletter-sub {
+  font-size: 13px;
+  color: var(--stone);
+  margin-bottom: 28px;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 0;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.newsletter-input {
+  flex: 1;
+  padding: 13px 18px;
+  font-size: 12px;
+  font-family: var(--font-ui);
+  border: 0.5px solid var(--stone-pale);
+  border-right: none;
+  background: var(--white);
+  color: var(--carbon);
+  outline: none;
+}
+
+.newsletter-input::placeholder { color: var(--stone-light); }
+.newsletter-input:focus { border-color: var(--gold); }
+
+.newsletter-btn {
+  padding: 13px 24px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--carbon);
+  color: var(--gold-light);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  transition: background 0.2s;
+}
+
+.newsletter-btn:hover { background: var(--carbon-2); }
+
+/* ══════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════ */
+
+.footer {
+  background: var(--carbon);
+  padding: 60px 40px 32px;
+  color: var(--stone);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 0.5px solid var(--carbon-3);
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ivory-2);
+  margin-bottom: 6px;
+}
+
+.footer-brand-sub {
+  font-size: 9px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.footer-brand-body {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--stone);
+  max-width: 260px;
+}
+
+.footer-col-title {
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: var(--stone);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--ivory-2); }
+
+.footer-bottom {
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-copy {
+  font-size: 11px;
+  color: var(--carbon-3);
+}
+
+.footer-social {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-social a {
+  font-size: 18px;
+  color: var(--stone);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: flex;
+}
+
+.footer-social a:hover { color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   ICON STUBS (Tabler via CDN)
+   ══════════════════════════════════════════ */
+
+.ti {
+  font-family: 'tabler-icons';
+  font-style: normal;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .section { padding: 52px 20px; }
+
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .universos-grid { grid-template-columns: repeat(2, 1fr); }
+  .editorial { grid-template-columns: 1fr; }
+  .tiendas-grid { grid-template-columns: repeat(2, 1fr); }
+  .visita { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+
+@media (max-width: 580px) {
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .universos-grid { grid-template-columns: 1fr 1fr; }
+  .tiendas-grid { grid-template-columns: 1fr 1fr; }
+  .barrio-tags { gap: 6px; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-input { border-right: 0.5px solid var(--stone-pale); border-bottom: none; }
+  .footer-top { grid-template-columns: 1fr; }
+  .ed-card { padding: 36px 24px; }
+}
+
+/* ── REDUCED MOTION ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hero-eyebrow, .hero-title, .hero-sub, .hero-cta-group {
+    animation: none;
+    opacity: 1;
+  }
+  .ticker-track { animation: none; }
+  .hero-scroll-line { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce" role="banner">
+  ✦ Temporada invierno 2025
+  <span>·</span>
+  Nuevas colecciones en boutiques seleccionadas
+  <span>·</span>
+  Lun – Sáb 10:00 – 20:00
+</div>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Navegación principal">
+  <ul class="nav-links" role="list">
+    <li><a href="#universos">Universos</a></li>
+    <li><a href="#tiendas">Tiendas</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+  </ul>
+
+  <div class="nav-logo">
+    <a href="/" class="nav-logo-text" aria-label="Lo Castillo — inicio">Lo Castillo</a>
+    <div class="nav-logo-sub">Vitacura · Est. 1982</div>
+  </div>
+
+  <div class="nav-actions">
+    <button class="nav-icon" aria-label="Buscar tiendas">
+      <i class="ti ti-search"></i>
+    </button>
+    <button class="nav-icon" aria-label="Mapa del centro">
+      <i class="ti ti-map-pin"></i>
+    </button>
+    <button class="nav-icon" aria-label="Menú">
+      <i class="ti ti-menu-2"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" aria-label="Bienvenida">
+  <!-- Espiral SVG — la firma arquitectónica del caracol -->
+  <div class="hero-spiral" aria-hidden="true">
+    <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M250,250
+        m0,-200
+        a200,200 0 1,1 -0.1,0
+        m0,30
+        a170,170 0 1,1 -0.1,0
+        m0,30
+        a140,140 0 1,1 -0.1,0
+        m0,30
+        a110,110 0 1,1 -0.1,0
+        m0,30
+        a80,80 0 1,1 -0.1,0
+        m0,30
+        a50,50 0 1,1 -0.1,0
+        m0,30
+        a20,20 0 1,1 -0.1,0"
+        stroke="#c9a84c" stroke-width="0.8" fill="none"/>
+      <line x1="250" y1="50" x2="250" y2="450" stroke="#c9a84c" stroke-width="0.4" opacity="0.5"/>
+      <line x1="50" y1="250" x2="450" y2="250" stroke="#c9a84c" stroke-width="0.4" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Vitacura, Santiago · Desde 1982</p>
+    <h1 class="hero-title serif">
+      El arte de <em>vivir</em><br>en Vitacura
+    </h1>
+    <p class="hero-sub">Más de 200 boutiques · Joyería · Moda · Arte · Gastronomía</p>
+    <div class="hero-cta-group">
+      <a href="#universos" class="btn-primary">Descubrir el caracol</a>
+      <a href="#tiendas" class="btn-ghost">Ver tiendas</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    Explorar
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="hero-stats" aria-label="Lo Castillo en cifras">
+  <div class="stat-item">
+    <div class="stat-num serif">+200</div>
+    <div class="stat-label">Tiendas y boutiques</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num serif">42</div>
+    <div class="stat-label">Años de historia</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num serif">4</div>
+    <div class="stat-label">Niveles en espiral</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num serif">N°1</div>
+    <div class="stat-label">Barrio de Vitacura</div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="ticker-dot"></span>Boutiques de moda femenina</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Joyería y platería artesanal</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Zapaterías de diseño</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Antigüedades y arte</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Peluquería de autor</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Gastronomía gourmet</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Lencería italiana</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Relojes de colección</div>
+    <!-- duplicado para loop continuo -->
+    <div class="ticker-item"><span class="ticker-dot"></span>Boutiques de moda femenina</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Joyería y platería artesanal</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Zapaterías de diseño</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Antigüedades y arte</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Peluquería de autor</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Gastronomía gourmet</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Lencería italiana</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Relojes de colección</div>
+  </div>
+</div>
+
+<!-- UNIVERSOS -->
+<section class="section universos" id="universos">
+  <div class="section-header">
+    <p class="eyebrow">Universos</p>
+    <h2 class="section-title serif">Descubre Lo Castillo</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="universos-grid">
+    <div class="universe-card" role="button" tabindex="0" aria-label="Ver tiendas de moda">
+      <i class="ti ti-hanger universe-icon" aria-hidden="true"></i>
+      <div class="universe-name serif">Moda</div>
+      <div class="universe-count">+80 boutiques</div>
+    </div>
+    <div class="universe-card" role="button" tabindex="0" aria-label="Ver joyerías">
+      <i class="ti ti-diamond universe-icon" aria-hidden="true"></i>
+      <div class="universe-name serif">Joyería</div>
+      <div class="universe-count">+30 tiendas</div>
+    </div>
+    <div class="universe-card" role="button" tabindex="0" aria-label="Ver zapaterías">
+      <i class="ti ti-shoe universe-icon" aria-hidden="true"></i>
+      <div class="universe-name serif">Calzado</div>
+      <div class="universe-count">+20 tiendas</div>
+    </div>
+    <div class="universe-card" role="button" tabindex="0" aria-label="Ver arte y antigüedades">
+      <i class="ti ti-palette universe-icon" aria-hidden="true"></i>
+      <div class="universe-name serif">Arte & Antigüedades</div>
+      <div class="universe-count">+15 galerías</div>
+    </div>
+    <div class="universe-card" role="button" tabindex="0" aria-label="Ver gastronomía">
+      <i class="ti ti-coffee universe-icon" aria-hidden="true"></i>
+      <div class="universe-name serif">Gastronomía</div>
+      <div class="universe-count">+10 locales</div>
+    </div>
+    <div class="universe-card" role="button" tabindex="0" aria-label="Ver servicios">
+      <i class="ti ti-sparkles universe-icon" aria-hidden="true"></i>
+      <div class="universe-name serif">Servicios</div>
+      <div class="universe-count">Belleza & bienestar</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+<section class="editorial" aria-label="Historia y barrio">
+  <div class="ed-card ed-card-dark">
+    <div class="ed-year serif" aria-hidden="true">1982</div>
+    <span class="ed-eyebrow">Arquitectura</span>
+    <h2 class="ed-title serif">El caracol de Vitacura</h2>
+    <p class="ed-body">
+      Dos rampas helicoidales, un zócalo central, cuatro décadas de historia.
+      Una estructura única en Santiago concebida para que el tiempo se comporte
+      de manera diferente adentro que afuera.
+    </p>
+    <a href="#" class="ed-link">
+      Leer la historia
+      <i class="ti ti-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+  <div class="ed-card">
+    <span class="ed-eyebrow">Barrio</span>
+    <h2 class="ed-title serif">El barrio más elegante de Santiago</h2>
+    <p class="ed-body">
+      A metros de Lo Castillo, el Paseo El Mañío despliega los cafés más
+      sofisticados de la capital. A setecientos metros, el Parque Bicentenario
+      y el Mapocho. Lo Castillo es una puerta, no un destino final.
+    </p>
+    <a href="#" class="ed-link">
+      Explorar el barrio
+      <i class="ti ti-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</section>
+
+<!-- TIENDAS DESTACADAS -->
+<section class="section tiendas" id="tiendas">
+  <div class="section-header">
+    <p class="eyebrow">Directorio</p>
+    <h2 class="section-title serif">Tiendas destacadas</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="tiendas-grid">
+    <div class="tienda-card">
+      <div class="tienda-cat">Joyería · Local 22</div>
+      <div class="tienda-name serif">Joyería Cádiz</div>
+      <div class="tienda-desc">Platería y joyas artesanales. 31 años en el mismo local, en el corazón del caracol.</div>
+      <div class="tienda-local">Piso 1</div>
+    </div>
+    <div class="tienda-card">
+      <div class="tienda-cat">Moda Femenina · Local 12</div>
+      <div class="tienda-name serif">Boutique Makia</div>
+      <div class="tienda-desc">Vestidos de fiesta y formal de diseñadores locales. La referencia del vestido de gala en Vitacura.</div>
+      <div class="tienda-local">Piso 1</div>
+    </div>
+    <div class="tienda-card">
+      <div class="tienda-cat">Calzado · Local 117</div>
+      <div class="tienda-name serif">Paes</div>
+      <div class="tienda-desc">Zapatos de diseño europeo e importado. Los más buscados del caracol según quienes lo conocen.</div>
+      <div class="tienda-local">Piso 1</div>
+    </div>
+    <div class="tienda-card">
+      <div class="tienda-cat">Gastronomía · Local B17</div>
+      <div class="tienda-name serif">Dulce Hogar</div>
+      <div class="tienda-desc">Dulcería artesanal, tortas, pies y café italiano. El secreto mejor guardado del zócalo.</div>
+      <div class="tienda-local">Zócalo</div>
+    </div>
+    <div class="tienda-card">
+      <div class="tienda-cat">Lencería · Local 45</div>
+      <div class="tienda-name serif">María Solita</div>
+      <div class="tienda-desc">Lencería femenina premium. Marcas italianas y servicio personalizado de décadas.</div>
+      <div class="tienda-local">Piso 2</div>
+    </div>
+    <div class="tienda-card">
+      <div class="tienda-cat">Antigüedades · Local B4</div>
+      <div class="tienda-name serif">El Mañío Anticuario</div>
+      <div class="tienda-desc">Muebles y objetos de época, siglos XIX y XX. Piezas únicas que cuentan historias.</div>
+      <div class="tienda-local">Zócalo</div>
+    </div>
+    <div class="tienda-card">
+      <div class="tienda-cat">Cuchillería · Local 8</div>
+      <div class="tienda-name serif">Mundo Patagon</div>
+      <div class="tienda-desc">Cuchillos artesanales japoneses y de chef. Más de 100 modelos únicos en Santiago.</div>
+      <div class="tienda-local">Piso 1</div>
+    </div>
+    <div class="tienda-card">
+      <div class="tienda-cat">Belleza · Local 67</div>
+      <div class="tienda-name serif">Peluquería Sergio Godoy</div>
+      <div class="tienda-desc">Peluquería de autor y colorimetría especializada. La referencia de belleza del barrio.</div>
+      <div class="tienda-local">Piso 2</div>
+    </div>
+  </div>
+  <div class="tiendas-footer">
+    <a href="#" class="btn-primary" style="display:inline-flex;">
+      Ver directorio completo
+      <i class="ti ti-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section class="section eventos" id="eventos">
+  <div class="section-header">
+    <p class="eyebrow">Agenda cultural</p>
+    <h2 class="section-title serif">Próximos eventos</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="eventos-list">
+    <div class="evento-item">
+      <div class="evento-date">
+        <div class="evento-day serif">12</div>
+        <div class="evento-month">Jul</div>
+      </div>
+      <div>
+        <div class="evento-title serif">Noche de Boutiques</div>
+        <div class="evento-cat">Moda · Evento exclusivo · Entrada libre</div>
+      </div>
+      <i class="ti ti-chevron-right evento-arrow" aria-hidden="true"></i>
+    </div>
+    <div class="evento-item">
+      <div class="evento-date">
+        <div class="evento-day serif">19</div>
+        <div class="evento-month">Jul</div>
+      </div>
+      <div>
+        <div class="evento-title serif">Exposición de Platería Artesanal</div>
+        <div class="evento-cat">Arte & Joyería · Entrada libre</div>
+      </div>
+      <i class="ti ti-chevron-right evento-arrow" aria-hidden="true"></i>
+    </div>
+    <div class="evento-item">
+      <div class="evento-date">
+        <div class="evento-day serif">26</div>
+        <div class="evento-month">Jul</div>
+      </div>
+      <div>
+        <div class="evento-title serif">Brunch de Diseñadores Locales</div>
+        <div class="evento-cat">Gastronomía & Emprendimiento · 10:00 – 13:00</div>
+      </div>
+      <i class="ti ti-chevron-right evento-arrow" aria-hidden="true"></i>
+    </div>
+    <div class="evento-item">
+      <div class="evento-date">
+        <div class="evento-day serif">04</div>
+        <div class="evento-month">Ago</div>
+      </div>
+      <div>
+        <div class="evento-title serif">Colección Invierno: Tarde de Moda</div>
+        <div class="evento-cat">Moda · Show en pasarela del zócalo</div>
+      </div>
+      <i class="ti ti-chevron-right evento-arrow" aria-hidden="true"></i>
+    </div>
+  </div>
+</section>
+
+<!-- BARRIO STRIP -->
+<section class="barrio" aria-label="El barrio Lo Castillo">
+  <p class="eyebrow" style="color:var(--gold);">Barrio Lo Castillo</p>
+  <h2 class="barrio-title serif">
+    Más que un centro comercial,<br>
+    <em>un barrio entero</em>
+  </h2>
+  <p class="barrio-body">
+    Parque Bicentenario, Paseo El Mañío, Alonso de Córdova.
+    Lo Castillo es el punto de partida para un barrio que
+    lleva décadas siendo el más elegante de Santiago.
+  </p>
+  <div class="barrio-tags">
+    <span class="barrio-tag">Parque Bicentenario</span>
+    <span class="barrio-tag">Paseo El Mañío</span>
+    <span class="barrio-tag">Alonso de Córdova</span>
+    <span class="barrio-tag">Museo de la Moda</span>
+    <span class="barrio-tag">Clínica Alemana</span>
+    <span class="barrio-tag">Cerro Manquehue</span>
+  </div>
+</section>
+
+<!-- VISITA / MAPA -->
+<section class="visita" aria-label="Cómo llegar a Lo Castillo">
+  <div class="visita-map" role="button" tabindex="0" aria-label="Ver en Google Maps">
+    <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M120,120 m0,-90 a90,90 0 1,1 -0.1,0 m0,18 a72,72 0 1,1 -0.1,0 m0,18 a54,54 0 1,1 -0.1,0 m0,18 a36,36 0 1,1 -0.1,0 m0,18 a18,18 0 1,1 -0.1,0"
+        stroke="#c9a84c" stroke-width="1" fill="none"/>
+    </svg>
+    <div class="visita-map-label">
+      <i class="ti ti-map-2" aria-hidden="true"></i>
+      <span>Abrir en Google Maps</span>
+    </div>
+  </div>
+  <div class="visita-info">
+    <p class="eyebrow">Visítanos</p>
+    <address class="visita-address serif" style="font-style:normal;">
+      Candelaria Goyenechea 3820<br>
+      Vitacura, Santiago de Chile
+    </address>
+    <div class="visita-hours">
+      <strong>Lunes – Viernes</strong> 10:00 – 20:00<br>
+      <strong>Sábado</strong> 10:00 – 19:00<br>
+      <strong>Domingo</strong> Tiendas individuales<br>
+      <strong>Estacionamiento</strong> Disponible en el edificio
+    </div>
+    <a href="https://maps.google.com/?q=Candelaria+Goyenechea+3820+Vitacura" class="visita-cta" target="_blank" rel="noopener noreferrer">
+      <i class="ti ti-navigation" aria-hidden="true"></i>
+      Cómo llegar
+    </a>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <p class="eyebrow">Mantente al día</p>
+  <h2 class="newsletter-title serif">La agenda de Lo Castillo</h2>
+  <p class="newsletter-sub">Eventos, nuevas boutiques y las colecciones de temporada — directo a tu correo.</p>
+  <form class="newsletter-form" onsubmit="handleNewsletter(event)" novalidate>
+    <input
+      type="email"
+      class="newsletter-input"
+      placeholder="tu@correo.cl"
+      aria-label="Tu correo electrónico"
+      required
+    >
+    <button type="submit" class="newsletter-btn">Suscribirse</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Lo Castillo</div>
+      <span class="footer-brand-sub">Vitacura · Est. 1982</span>
+      <p class="footer-brand-body">
+        El centro comercial más exclusivo y singular de Santiago.
+        Dos rampas en espiral, más de 200 boutiques y cuatro décadas
+        siendo el corazón del barrio más elegante de Vitacura.
+      </p>
+    </div>
+    <div>
+      <div class="footer-col-title">Universos</div>
+      <ul class="footer-links">
+        <li><a href="#">Moda Femenina</a></li>
+        <li><a href="#">Joyería & Platería</a></li>
+        <li><a href="#">Calzado</a></li>
+        <li><a href="#">Arte & Antigüedades</a></li>
+        <li><a href="#">Gastronomía</a></li>
+        <li><a href="#">Servicios</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Visitar</div>
+      <ul class="footer-links">
+        <li><a href="#">Cómo llegar</a></li>
+        <li><a href="#">Horarios</a></li>
+        <li><a href="#">Estacionamiento</a></li>
+        <li><a href="#">Directorio completo</a></li>
+        <li><a href="#">Mapa del centro</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Centro Comercial</div>
+      <ul class="footer-links">
+        <li><a href="#">Historia</a></li>
+        <li><a href="#">Arriendo de locales</a></li>
+        <li><a href="#">Eventos</a></li>
+        <li><a href="#">Prensa</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Centro Comercial Lo Castillo · Candelaria Goyenechea 3820, Vitacura</p>
+    <div class="footer-social">
+      <a href="#" aria-label="Instagram de Lo Castillo">
+        <i class="ti ti-brand-instagram"></i>
+      </a>
+      <a href="#" aria-label="Facebook de Lo Castillo">
+        <i class="ti ti-brand-facebook"></i>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- TABLER ICONS (CDN) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<script>
+/* Navegación con scroll suave */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* Nav highlight al hacer scroll */
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id]');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === '#' + id
+          ? 'var(--carbon)'
+          : '';
+        link.style.borderBottomColor = link.getAttribute('href') === '#' + id
+          ? 'var(--gold)'
+          : '';
+      });
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => observer.observe(s));
+
+/* Newsletter */
+function handleNewsletter(e) {
+  e.preventDefault();
+  const input = e.target.querySelector('input');
+  const btn = e.target.querySelector('button');
+  if (input.value && input.validity.valid) {
+    btn.textContent = '¡Suscrito!';
+    btn.style.background = 'var(--gold)';
+    btn.style.color = 'var(--carbon)';
+    input.value = '';
+    setTimeout(() => {
+      btn.textContent = 'Suscribirse';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3000);
+  }
+}
+
+/* Animación de cards al entrar al viewport */
+const cards = document.querySelectorAll('.universe-card, .tienda-card, .evento-item');
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }, i * 60);
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+cards.forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(12px)';
+  card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  cardObserver.observe(card);
+});
+</script>
+</body>
+</html>
