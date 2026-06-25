@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Directorio de tiendas — Centro Comercial Lo Castillo, Vitacura. Más de 130 locales.">
+<title>Directorio · Lo Castillo Vitacura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{
+  --carbon:#1c1814;--carbon2:#2a2520;--carbon3:#3a3028;
+  --gold:#c9a84c;--gold-light:#e8d5a3;--gold-pale:#f5f0e4;
+  --ivory:#faf8f4;--ivory2:#f0ece4;
+  --stone:#8a7e72;--stone-l:#c4b9ac;--stone-p:#e8e2d8;
+  --white:#ffffff;
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fu:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fu);font-weight:300;color:var(--carbon);background:var(--ivory);overflow-x:hidden;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:var(--ivory);border-bottom:.5px solid var(--stone-p);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 36px;height:62px;}
+.nav-back{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--stone);text-decoration:none;transition:color .2s;}
+.nav-back:hover{color:var(--carbon);}
+.nav-logo{text-align:center;}
+.nav-logo a{font-family:var(--fd);font-size:19px;font-weight:300;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--carbon);text-decoration:none;display:block;}
+.nav-sub{font-size:8px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:2px;}
+.nav-r{text-align:right;font-size:11px;color:var(--stone);}
+.nav-num{font-family:var(--fd);font-size:22px;font-weight:300;color:var(--carbon);}
+
+/* HEADER */
+.hdr{background:var(--carbon);padding:52px 36px 44px;text-align:center;}
+.hdr-ey{font-size:9px;letter-spacing:.44em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.hdr-t{font-family:var(--fd);font-size:clamp(30px,5vw,50px);font-weight:300;color:var(--ivory2);margin-bottom:8px;line-height:1.1;}
+.hdr-s{font-size:12px;color:var(--stone);letter-spacing:.1em;}
+.hdr-div{width:28px;height:.5px;background:var(--gold);margin:12px auto 0;}
+
+/* CONTROLES */
+.ctrl{position:sticky;top:62px;z-index:90;background:var(--white);
+  border-bottom:.5px solid var(--stone-p);padding:14px 36px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.sw{position:relative;flex:1;min-width:200px;}
+.sw i{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--stone);pointer-events:none;}
+#srch{width:100%;padding:9px 11px 9px 33px;font-size:13px;font-family:var(--fu);font-weight:300;
+  border:.5px solid var(--stone-p);background:var(--ivory);color:var(--carbon);outline:none;transition:border-color .2s;}
+#srch:focus{border-color:var(--gold);}
+#srch::placeholder{color:var(--stone-l);}
+.chips{display:flex;gap:5px;flex-wrap:wrap;}
+.chip{padding:6px 13px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  border:.5px solid var(--stone-p);cursor:pointer;transition:all .18s;color:var(--stone);background:var(--white);white-space:nowrap;}
+.chip.on{background:var(--carbon);color:var(--ivory2);border-color:var(--carbon);}
+.chip:hover:not(.on){border-color:var(--gold);color:var(--carbon);}
+.vtog{display:flex;border:.5px solid var(--stone-p);}
+.vb{padding:7px 10px;background:var(--white);border:none;cursor:pointer;color:var(--stone);font-size:16px;transition:all .18s;}
+.vb.on{background:var(--carbon);color:var(--gold);}
+
+/* RESULTS BAR */
+.rbar{padding:10px 36px;font-size:11px;color:var(--stone);
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:.5px solid var(--stone-p);background:var(--ivory);}
+.rbar strong{color:var(--carbon);font-weight:500;}
+
+/* PISO SECTIONS */
+.piso-hdr{padding:14px 36px 10px;background:var(--gold-pale);
+  border-bottom:.5px solid var(--stone-p);border-top:.5px solid var(--stone-p);
+  display:flex;align-items:center;gap:10px;}
+.piso-badge{font-family:var(--fd);font-size:22px;font-weight:300;color:var(--carbon);}
+.piso-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);}
+.piso-count{font-size:11px;color:var(--stone);margin-left:auto;}
+
+/* GRID */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1px;background:var(--stone-p);border-left:1px solid var(--stone-p);border-right:1px solid var(--stone-p);}
+.sc{background:var(--white);padding:24px 20px;cursor:pointer;transition:background .18s;position:relative;overflow:hidden;}
+.sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transition:transform .3s var(--ease);}
+.sc:hover{background:var(--ivory);}
+.sc:hover::after{transform:scaleX(1);}
+.sc:hover .sca{opacity:1;right:14px;}
+.sc-badge{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.sc-n{font-family:var(--fd);font-size:18px;font-weight:300;margin-bottom:5px;color:var(--carbon);}
+.sc-r{font-size:11px;color:var(--stone);margin-bottom:10px;}
+.sc-loc{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--stone-l);}
+.sc-loc i{font-size:12px;}
+.sca{position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  font-size:15px;color:var(--gold);opacity:0;transition:opacity .18s,right .18s;}
+
+/* LIST */
+.slist{display:none;}
+.sli{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;
+  padding:16px 36px;border-bottom:.5px solid var(--stone-p);background:var(--white);
+  cursor:pointer;transition:background .15s;}
+.sli:hover{background:var(--ivory);}
+.sli:hover .sli-n{color:var(--gold);}
+.sli-num{font-family:var(--fd);font-size:22px;font-weight:300;color:var(--stone-p);text-align:center;}
+.sli-cat{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.sli-n{font-family:var(--fd);font-size:17px;font-weight:300;transition:color .2s;margin-bottom:1px;}
+.sli-r{font-size:11px;color:var(--stone);}
+.sli-rt{text-align:right;font-size:10px;color:var(--stone);white-space:nowrap;}
+.sli-fl{margin-bottom:3px;}
+
+/* EMPTY */
+.empty{padding:70px 36px;text-align:center;display:none;}
+.empty i{font-size:34px;color:var(--stone-p);margin-bottom:14px;display:block;}
+.empty-t{font-family:var(--fd);font-size:22px;font-weight:300;margin-bottom:7px;}
+.empty-s{font-size:13px;color:var(--stone);}
+
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(28,24,20,.72);z-index:200;
+  display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);}
+.mo.open{display:flex;}
+.md{background:var(--white);max-width:540px;width:100%;max-height:90vh;overflow-y:auto;position:relative;}
+.md-hdr{background:var(--carbon);padding:32px 32px 26px;position:relative;}
+.md-x{position:absolute;top:14px;right:14px;background:none;border:none;cursor:pointer;
+  color:var(--stone);font-size:19px;transition:color .2s;}
+.md-x:hover{color:var(--ivory2);}
+.md-cat{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;}
+.md-n{font-family:var(--fd);font-size:30px;font-weight:300;color:var(--ivory2);line-height:1.1;margin-bottom:5px;}
+.md-loc{display:flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--stone);margin-top:7px;}
+.md-bd{padding:28px 32px;}
+.md-desc{font-size:14px;color:var(--carbon);line-height:1.8;
+  border-left:2px solid var(--gold);padding-left:14px;margin-bottom:24px;}
+.md-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;}
+.mdi{padding:12px;background:var(--ivory);border:.5px solid var(--stone-p);}
+.mdi-l{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.mdi-v{font-size:13px;color:var(--carbon);}
+.md-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:24px;}
+.md-tag{padding:4px 10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--stone);border:.5px solid var(--stone-p);}
+.md-acts{display:flex;gap:8px;}
+.btn-g{flex:1;padding:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  background:var(--gold);color:var(--carbon);border:none;cursor:pointer;font-family:var(--fu);
+  display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s;}
+.btn-g:hover{background:var(--gold-light);}
+.btn-o{flex:1;padding:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  background:transparent;color:var(--carbon);border:.5px solid var(--stone-p);
+  cursor:pointer;font-family:var(--fu);display:flex;align-items:center;justify-content:center;gap:7px;transition:border-color .2s;}
+.btn-o:hover{border-color:var(--gold);}
+
+/* FOOTER */
+.ft{background:var(--carbon);padding:28px 36px;display:flex;
+  justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.ft-logo{font-family:var(--fd);font-size:17px;font-weight:300;letter-spacing:.26em;text-transform:uppercase;color:var(--ivory2);}
+.ft-copy{font-size:11px;color:var(--stone);}
+.ft-link{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+  text-decoration:none;display:flex;align-items:center;gap:5px;}
+.ft-link:hover{color:var(--gold-light);}
+
+@media(max-width:700px){
+  .nav,.ctrl,.rbar,.piso-hdr,.sli,.ft{padding-left:16px;padding-right:16px;}
+  .nav{grid-template-columns:auto 1fr auto;}
+  .sgrid{grid-template-columns:1fr;}
+  .md-grid{grid-template-columns:1fr;}
+  .md-hdr,.md-bd{padding:22px 20px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="lo-castillo.html" class="nav-back"><i class="ti ti-arrow-left"></i>Inicio</a>
+  <div class="nav-logo">
+    <a href="lo-castillo.html">Lo Castillo</a>
+    <div class="nav-sub">Vitacura · Est. 1982</div>
+  </div>
+  <div class="nav-r">
+    <span class="nav-num" id="navN">87</span>
+    <span style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;display:block;">tiendas</span>
+  </div>
+</nav>
+
+<header class="hdr">
+  <p class="hdr-ey">Directorio completo</p>
+  <h1 class="hdr-t" style="font-family:'Cormorant Garamond',serif">Nuestras tiendas</h1>
+  <p class="hdr-s">+130 locales · Candelaria Goyenechea 3820, Vitacura</p>
+  <div class="hdr-div"></div>
+</header>
+
+<div class="ctrl">
+  <div class="sw">
+    <i class="ti ti-search"></i>
+    <input type="text" id="srch" placeholder="Buscar por nombre, rubro o piso…" oninput="render()">
+  </div>
+  <div class="chips">
+    <div class="chip on" data-f="todas">Todas</div>
+    <div class="chip" data-f="joyeria">Joyería</div>
+    <div class="chip" data-f="moda">Moda</div>
+    <div class="chip" data-f="calzado">Calzado</div>
+    <div class="chip" data-f="arte">Arte</div>
+    <div class="chip" data-f="gastronomia">Gastronomía</div>
+    <div class="chip" data-f="servicios">Servicios</div>
+  </div>
+  <div class="vtog">
+    <button class="vb on" id="bg" onclick="setV('grid')" title="Cuadrícula"><i class="ti ti-layout-grid"></i></button>
+    <button class="vb" id="bl" onclick="setV('list')" title="Lista"><i class="ti ti-list"></i></button>
+  </div>
+</div>
+
+<div class="rbar">
+  <span>Mostrando <strong id="rn">87</strong> tiendas</span>
+  <span id="rlabel" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);"></span>
+</div>
+
+<main id="main"></main>
+
+<div class="empty" id="emp">
+  <i class="ti ti-search-off"></i>
+  <div class="empty-t" style="font-family:'Cormorant Garamond',serif">Sin resultados</div>
+  <div class="empty-s">Intenta con otro nombre o categoría</div>
+</div>
+
+<!-- MODAL -->
+<div class="mo" id="mo" onclick="closeMo(event)">
+  <div class="md">
+    <div class="md-hdr">
+      <button class="md-x" onclick="closeMo()"><i class="ti ti-x"></i></button>
+      <div class="md-cat" id="mcat"></div>
+      <div class="md-n" id="mname" style="font-family:'Cormorant Garamond',serif"></div>
+      <div class="md-loc"><i class="ti ti-map-pin" style="font-size:12px"></i><span id="mloc"></span></div>
+    </div>
+    <div class="md-bd">
+      <p class="md-desc" id="mdesc"></p>
+      <div class="md-grid" id="mgrid"></div>
+      <div class="md-tags" id="mtags"></div>
+      <div class="md-acts">
+        <button class="btn-g" id="mphone" style="display:none"><i class="ti ti-phone"></i>Llamar</button>
+        <button class="btn-o" onclick="closeMo()"><i class="ti ti-arrow-left"></i>Volver</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="ft">
+  <div class="ft-logo">Lo Castillo</div>
+  <div class="ft-copy">© 2025 · Candelaria Goyenechea 3820, Vitacura</div>
+  <a href="lo-castillo.html" class="ft-link"><i class="ti ti-home" style="font-size:13px"></i>Inicio</a>
+</footer>
+
+<script>
+const STORES = [
+  {id:1,local:"LOC-002",name:"Teatro Coke",cat:"servicios",rubro:"Entretenimiento",piso:-2,pisoLabel:"Subterráneo -2",ubicacion:"Sin plano",phone:"9 7632 1608"},
+  {id:2,local:"LOC-005",name:"Bazar Monic",cat:"arte",rubro:"Bazar",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 8221 3767"},
+  {id:3,local:"LOC-007",name:"Antigüedades (LOC-007)",cat:"arte",rubro:"Antigüedades",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 9801 7074"},
+  {id:4,local:"LOC-008",name:"Mundo Patagon",cat:"arte",rubro:"Cuchillos",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 7806 5240"},
+  {id:5,local:"LOC-009",name:"Sol Costura",cat:"moda",rubro:"Costura",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 7729 8192"},
+  {id:6,local:"LOC-011",name:"Tarot",cat:"servicios",rubro:"Servicios",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 3406 8008"},
+  {id:7,local:"LOC-012",name:"La Relojería",cat:"joyeria",rubro:"Relojería",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 7564 7048"},
+  {id:8,local:"LOC-013",name:"Confecciones Mendoza",cat:"moda",rubro:"Costura",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 9827 0892"},
+  {id:9,local:"LOC-015",name:"Angoli",cat:"moda",rubro:"Vestuario",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 84025940"},
+  {id:10,local:"LOC-018",name:"Mery Nell",cat:"moda",rubro:"Vestuario",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 8682 7722"},
+  {id:11,local:"LOC-019",name:"Casa de la India",cat:"joyeria",rubro:"Joyería",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 3437 1157"},
+  {id:12,local:"LOC-021",name:"Fadici",cat:"moda",rubro:"Vestuario",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 3093 7739"},
+  {id:13,local:"LOC-022",name:"Punto App",cat:"servicios",rubro:"Telefonía",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 6137 7548"},
+  {id:14,local:"LOC-023",name:"Sirus Joyas",cat:"joyeria",rubro:"Bisutería",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 9801 1192"},
+  {id:15,local:"LOC-025",name:"Home Sweet Home",cat:"servicios",rubro:"Hogar y Decoración",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 8900 8589"},
+  {id:16,local:"LOC-027",name:"Tienda Canutton",cat:"moda",rubro:"Vestuario",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 9335 6250"},
+  {id:17,local:"LOC-028",name:"Casa de la India (2)",cat:"joyeria",rubro:"Joyería",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 3437 1157"},
+  {id:18,local:"LOC-033",name:"Marisol Ordenes — Novias",cat:"moda",rubro:"Vestido de Novia",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 95993772"},
+  {id:19,local:"LOC-034",name:"L'Artisan",cat:"joyeria",rubro:"Joyería",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 9895 6815"},
+  {id:20,local:"LOC-035",name:"Antique Joyas",cat:"joyeria",rubro:"Joyería",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 9989 2789"},
+  {id:21,local:"LOC-038",name:"Grumet Joyería",cat:"joyeria",rubro:"Joyería",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 9240 0737"},
+  {id:22,local:"LOC-039",name:"Casa Palau",cat:"joyeria",rubro:"Joyería",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 8502 1222"},
+  {id:23,local:"LOC-041",name:"Taller de Joyas",cat:"joyeria",rubro:"Taller Orfebre",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 8890 5566"},
+  {id:24,local:"LOC-043",name:"Para Mi Bebé",cat:"servicios",rubro:"Niños",piso:3,pisoLabel:"Piso 3",ubicacion:"Caracol",phone:"9 6673 8521"},
+  {id:25,local:"LOC-045",name:"Fiero Restaurant",cat:"gastronomia",rubro:"Restaurante",piso:3,pisoLabel:"Piso 3",ubicacion:"Caracol",phone:"974791897"},
+  {id:26,local:"LOC-050",name:"Instrumentos Musicales",cat:"arte",rubro:"Instrumentos Musicales",piso:3,pisoLabel:"Piso 3",ubicacion:"Caracol",phone:"9 7808 4611"},
+  {id:27,local:"LOC-052",name:"Candelaria Bar",cat:"gastronomia",rubro:"Entretenimiento",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 5118 7126"},
+  {id:28,local:"LOC-053",name:"Martillera Pública",cat:"arte",rubro:"Antigüedades",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 8248 9506"},
+  {id:29,local:"LOC-055",name:"Julio Roman Peluquería",cat:"servicios",rubro:"Peluquería",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 9333 6080"},
+  {id:30,local:"LOC-056",name:"Costuras Musa",cat:"moda",rubro:"Costura",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 9084 1443"},
+  {id:31,local:"LOC-062",name:"Me Visto Como Quiero",cat:"moda",rubro:"Vestuario",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Caracol",phone:"9 4110 4975"},
+  {id:32,local:"LOC-064",name:"Antigüedades (LOC-064)",cat:"arte",rubro:"Antigüedades",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 8289 1881"},
+  {id:33,local:"LOC-067",name:"Decoración (LOC-067)",cat:"servicios",rubro:"Decoración",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 9433 1353"},
+  {id:34,local:"LOC-070",name:"Platería Lo Castillo",cat:"joyeria",rubro:"Antigüedades & Platería",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 7989 3743"},
+  {id:35,local:"LOC-074",name:"Comercial Bonino",cat:"calzado",rubro:"Zapatos",piso:1,pisoLabel:"Piso 1",ubicacion:"Caracol",phone:"9 93334914"},
+  {id:36,local:"LOC-077",name:"Salón de Belleza (LOC-077)",cat:"servicios",rubro:"Salón de Belleza",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 9128 5927"},
+  {id:37,local:"LOC-078",name:"Comercial Santiago",cat:"calzado",rubro:"Zapatos",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 4230 4023"},
+  {id:38,local:"LOC-080",name:"Violetta Vestuario",cat:"moda",rubro:"Vestuario",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 8902 4079"},
+  {id:39,local:"LOC-081",name:"Success Spa — Joyas",cat:"joyeria",rubro:"Joyería",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 8261 0799"},
+  {id:40,local:"LOC-083",name:"Peluquería Barov",cat:"servicios",rubro:"Peluquería",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 7706 2040"},
+  {id:41,local:"LOC-084",name:"Talabartería (LOC-084)",cat:"moda",rubro:"Talabartería",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 9312 9807"},
+  {id:42,local:"LOC-086",name:"Taller Orfebre (LOC-086)",cat:"joyeria",rubro:"Taller Orfebre",piso:2,pisoLabel:"Piso 2",ubicacion:"Caracol",phone:"9 9675 1344"},
+  {id:43,local:"LOC-089",name:"Zapatetes",cat:"calzado",rubro:"Zapatos",piso:3,pisoLabel:"Piso 3",ubicacion:"Caracol",phone:"9 9278 8655"},
+  {id:44,local:"LOC-091",name:"Centro Estética (LOC-091)",cat:"servicios",rubro:"Estética",piso:3,pisoLabel:"Piso 3",ubicacion:"Caracol",phone:"9 8828 2924"},
+  {id:45,local:"LOC-092",name:"Vicenza Joyería",cat:"joyeria",rubro:"Joyería",piso:3,pisoLabel:"Piso 3",ubicacion:"Caracol",phone:"9 9479 1584"},
+  {id:46,local:"LOC-094",name:"Dispensario Botánico",cat:"arte",rubro:"Botánico",piso:3,pisoLabel:"Piso 3",ubicacion:"Caracol",phone:"968219437"},
+  {id:47,local:"LOC-096",name:"Taller Joyas (LOC-096)",cat:"joyeria",rubro:"Taller Orfebre",piso:3,pisoLabel:"Piso 3",ubicacion:"Caracol",phone:"9 9541 0279"},
+  {id:48,local:"LOC-099",name:"Taller Joyas Engarzador",cat:"joyeria",rubro:"Taller Orfebre",piso:3,pisoLabel:"Piso 3",ubicacion:"Caracol",phone:"9 8542 2277"},
+  {id:49,local:"LOC-100",name:"Alfombras Persas Omid",cat:"arte",rubro:"Alfombras",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Pasillo",phone:"9 9744 1725"},
+  {id:50,local:"LOC-102",name:"Servicio Técnico Estufas",cat:"servicios",rubro:"Servicios",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Pasillo",phone:"9 9991 6339"},
+  {id:51,local:"LOC-105",name:"Carlos Comuecan — Zapatería",cat:"calzado",rubro:"Arreglo Zapatos",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Pasillo",phone:"9 9483 9242"},
+  {id:52,local:"LOC-107",name:"Taller Norys",cat:"moda",rubro:"Costura",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Pasillo",phone:"9 8868 4244"},
+  {id:53,local:"LOC-109",name:"Lumina Home",cat:"servicios",rubro:"Decoración",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Pasillo",phone:"9 9127 1867"},
+  {id:54,local:"LOC-122",name:"Librería Vitacura",cat:"arte",rubro:"Librería",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Pasillo",phone:"9 6463 4299"},
+  {id:55,local:"LOC-123",name:"Tienda Los Retoños",cat:"servicios",rubro:"Niños",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Pasillo",phone:"2 2858 4393"},
+  {id:56,local:"LOC-125",name:"Costuras Carmen",cat:"moda",rubro:"Costura",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Pasillo",phone:"9 3057 9466"},
+  {id:57,local:"LOC-127",name:"Cerrajería",cat:"servicios",rubro:"Servicios",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Pasillo",phone:"9 5713 3796"},
+  {id:58,local:"LOC-128",name:"Alejandro Caballero Peluquería",cat:"servicios",rubro:"Salón de Belleza",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Ascensor",phone:"9 7248 0958"},
+  {id:59,local:"LOC-131",name:"Solarium",cat:"servicios",rubro:"Salón de Belleza",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Ascensor",phone:"9 8331 3859"},
+  {id:60,local:"LOC-132",name:"República Gaucha",cat:"gastronomia",rubro:"Pastelería",piso:1,pisoLabel:"Piso 1",ubicacion:"Lateral",phone:"9 6441 7157"},
+  {id:61,local:"LOC-138",name:"Comercial Santiago (138)",cat:"calzado",rubro:"Zapatos",piso:1,pisoLabel:"Piso 1",ubicacion:"Pasillo",phone:"9 4230 4023"},
+  {id:62,local:"LOC-140",name:"Boutique Tiempo",cat:"moda",rubro:"Vestuario",piso:1,pisoLabel:"Piso 1",ubicacion:"Pasillo",phone:"9 92640083"},
+  {id:63,local:"LOC-142",name:"Mundo Patagon (2)",cat:"arte",rubro:"Cuchillos",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Pasillo",phone:"9 7806 5240"},
+  {id:64,local:"LOC-144",name:"La Josefa",cat:"calzado",rubro:"Zapatos",piso:1,pisoLabel:"Piso 1",ubicacion:"Pasillo",phone:"+51950107658"},
+  {id:65,local:"LOC-147",name:"Joyas Ltda",cat:"joyeria",rubro:"Joyería",piso:2,pisoLabel:"Piso 2",ubicacion:"Ascensor",phone:"9 9419 7075"},
+  {id:66,local:"LOC-148",name:"The Phone House",cat:"servicios",rubro:"Telefonía",piso:1,pisoLabel:"Piso 1",ubicacion:"Ascensor",phone:""},
+  {id:67,local:"LOC-149",name:"Romans Express",cat:"moda",rubro:"Vestuario",piso:1,pisoLabel:"Piso 1",ubicacion:"Pasillo",phone:"9 9207 6088"},
+  {id:68,local:"LOC-150A",name:"Comercial Bonino (150A)",cat:"calzado",rubro:"Zapatos",piso:1,pisoLabel:"Piso 1",ubicacion:"Pasillo",phone:"9 9333 4914"},
+  {id:69,local:"LOC-151A",name:"Lo-Retta",cat:"moda",rubro:"Vestuario",piso:1,pisoLabel:"Piso 1",ubicacion:"Pasillo",phone:"9 6184 1040"},
+  {id:70,local:"LOC-152A",name:"Direct Wines",cat:"gastronomia",rubro:"Licores & Vinos",piso:1,pisoLabel:"Piso 1",ubicacion:"Pasillo",phone:""},
+  {id:71,local:"LOC-152B",name:"Cadis Joyas",cat:"joyeria",rubro:"Joyería",piso:-1,pisoLabel:"Subterráneo -1",ubicacion:"Pasillo",phone:"9 8934 2276"},
+  {id:72,local:"LOC-156",name:"Tienda Erika",cat:"moda",rubro:"Vestuario",piso:1,pisoLabel:"Piso 1",ubicacion:"Pasillo",phone:"9 9800 7337"},
+  {id:73,local:"LOC-158",name:"V & V Peluquería",cat:"servicios",rubro:"Peluquería",piso:1,pisoLabel:"Piso 1",ubicacion:"Lateral",phone:"9 9079 7114"},
+  {id:74,local:"LOC-163",name:"Sergio Godoy Villarreal",cat:"servicios",rubro:"Peluquería",piso:2,pisoLabel:"Piso 2",ubicacion:"Lateral",phone:"9 8685 8350"},
+  {id:75,local:"LOC-164",name:"Patitas y Colitas Pet & Spa",cat:"servicios",rubro:"Mascotas",piso:2,pisoLabel:"Piso 2",ubicacion:"Lateral",phone:"9 9389 1470"},
+  {id:76,local:"LOC-165",name:"Don Dog",cat:"servicios",rubro:"Mascotas",piso:2,pisoLabel:"Piso 2",ubicacion:"Lateral",phone:"9 5403 7990"},
+  {id:77,local:"LOC-167",name:"La Maestría Barbería",cat:"servicios",rubro:"Barbería",piso:2,pisoLabel:"Piso 2",ubicacion:"Pasillo",phone:"9 7856 3947"},
+  {id:78,local:"LOC-168",name:"Veterinaria",cat:"servicios",rubro:"Veterinaria",piso:2,pisoLabel:"Piso 2",ubicacion:"Pasillo",phone:"9 8384 6665"},
+  {id:79,local:"LOC-169",name:"Racoontronics",cat:"servicios",rubro:"Telefonía",piso:2,pisoLabel:"Piso 2",ubicacion:"Pasillo",phone:"9 7726 7856"},
+  {id:80,local:"LOC-171",name:"Marcela Fernández Peluquería",cat:"servicios",rubro:"Peluquería",piso:2,pisoLabel:"Piso 2",ubicacion:"Pasillo",phone:"9 9439 6208"},
+  {id:81,local:"LOC-173",name:"Cadis Joyas (173)",cat:"joyeria",rubro:"Joyería",piso:2,pisoLabel:"Piso 2",ubicacion:"Pasillo",phone:"9 8934 2276"},
+  {id:82,local:"LOC-177",name:"Artículos Jockey",cat:"servicios",rubro:"Deportes",piso:2,pisoLabel:"Piso 2",ubicacion:"Ascensor",phone:"9 8198 7572"},
+  {id:83,local:"LOC-178",name:"Gorizia Cafetería",cat:"gastronomia",rubro:"Cafetería",piso:2,pisoLabel:"Piso 2",ubicacion:"Ascensor",phone:"9 9146 0179"},
+  {id:84,local:"LOC-179",name:"Peluquería Bon",cat:"servicios",rubro:"Peluquería",piso:2,pisoLabel:"Piso 2",ubicacion:"Pasillo",phone:"9 9919 6922"},
+  {id:85,local:"LOC-186",name:"Franci Saravia",cat:"servicios",rubro:"Peluquería",piso:2,pisoLabel:"Piso 2",ubicacion:"Pasillo",phone:"2 2208 7551"},
+  {id:86,local:"LOC-192",name:"Fiero Restaurant (3er piso)",cat:"gastronomia",rubro:"Restaurante",piso:3,pisoLabel:"Piso 3",ubicacion:"Pasillo",phone:"9 9599 1505"},
+  {id:87,local:"LOC-205",name:"Miel Cruda",cat:"gastronomia",rubro:"Gastronomía",piso:3,pisoLabel:"Piso 3",ubicacion:"Caracol",phone:"9 9750 5392"},
+];
+
+let activeF='todas', activeV='grid';
+
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    activeF=c.dataset.f;
+    render();
+  });
+});
+
+function setV(v){
+  activeV=v;
+  document.getElementById('bg').classList.toggle('on',v==='grid');
+  document.getElementById('bl').classList.toggle('on',v==='list');
+  render();
+}
+
+function render(){
+  const q=document.getElementById('srch').value.trim().toLowerCase();
+  let filtered=STORES.filter(s=>{
+    const mc=activeF==='todas'||s.cat===activeF;
+    const mq=!q||s.name.toLowerCase().includes(q)||s.rubro.toLowerCase().includes(q)||
+              s.local.toLowerCase().includes(q)||s.pisoLabel.toLowerCase().includes(q);
+    return mc&&mq;
+  });
+  filtered.sort((a,b)=>a.name.localeCompare(b.name,'es'));
+
+  document.getElementById('rn').textContent=filtered.length;
+  document.getElementById('navN').textContent=filtered.length;
+  document.getElementById('rlabel').textContent=
+    (activeF!=='todas'?activeF[0].toUpperCase()+activeF.slice(1):'')+(q?` · "${q}"`:'');
+
+  const main=document.getElementById('main');
+  const emp=document.getElementById('emp');
+
+  if(filtered.length===0){emp.style.display='block';main.innerHTML='';return;}
+  emp.style.display='none';
+
+  if(activeV==='grid'){
+    // Agrupar por piso
+    const byPiso={};
+    filtered.forEach(s=>{
+      if(!byPiso[s.piso])byPiso[s.piso]=[];
+      byPiso[s.piso].push(s);
+    });
+    const pisos=Object.keys(byPiso).map(Number).sort((a,b)=>b-a);
+    main.innerHTML=pisos.map(p=>{
+      const stores=byPiso[p];
+      const lbl=stores[0].pisoLabel;
+      return `
+        <div class="piso-hdr">
+          <div>
+            <div class="piso-badge" style="font-family:'Cormorant Garamond',serif">${lbl}</div>
+          </div>
+          <span class="piso-count">${stores.length} local${stores.length!==1?'es':''}</span>
+        </div>
+        <div class="sgrid">
+          ${stores.map(s=>`
+            <article class="sc" onclick="openMo(${s.id})" tabindex="0" onkeydown="if(event.key==='Enter')openMo(${s.id})">
+              <div class="sc-badge">${s.rubro}</div>
+              <h2 class="sc-n" style="font-family:'Cormorant Garamond',serif">${s.name}</h2>
+              <div class="sc-r">${s.local}</div>
+              <div class="sc-loc"><i class="ti ti-map-pin"></i>${s.ubicacion}</div>
+              <i class="ti ti-chevron-right sca"></i>
+            </article>
+          `).join('')}
+        </div>`;
+    }).join('');
+  } else {
+    main.innerHTML=`<div class="slist" style="display:block">${
+      filtered.map((s,i)=>`
+        <div class="sli" onclick="openMo(${s.id})" tabindex="0" onkeydown="if(event.key==='Enter')openMo(${s.id})">
+          <div class="sli-num" style="font-family:'Cormorant Garamond',serif">${String(i+1).padStart(2,'0')}</div>
+          <div>
+            <div class="sli-cat">${s.rubro}</div>
+            <div class="sli-n" style="font-family:'Cormorant Garamond',serif">${s.name}</div>
+            <div class="sli-r">${s.local}</div>
+          </div>
+          <div class="sli-rt">
+            <div class="sli-fl">${s.pisoLabel}</div>
+            <div style="color:var(--stone-l)">${s.ubicacion}</div>
+          </div>
+        </div>`).join('')
+    }</div>`;
+  }
+}
+
+function openMo(id){
+  const s=STORES.find(x=>x.id===id);if(!s)return;
+  document.getElementById('mcat').textContent=s.rubro;
+  document.getElementById('mname').textContent=s.name;
+  document.getElementById('mloc').textContent=`${s.pisoLabel} · ${s.local} · ${s.ubicacion}`;
+  document.getElementById('mdesc').textContent=
+    `${s.name} está ubicado en ${s.pisoLabel} del Centro Comercial Lo Castillo, en el sector ${s.ubicacion}. Local ${s.local}.`;
+  document.getElementById('mgrid').innerHTML=`
+    <div class="mdi"><div class="mdi-l">Piso</div><div class="mdi-v">${s.pisoLabel}</div></div>
+    <div class="mdi"><div class="mdi-l">Local</div><div class="mdi-v">${s.local}</div></div>
+    <div class="mdi"><div class="mdi-l">Sector</div><div class="mdi-v">${s.ubicacion}</div></div>
+    <div class="mdi"><div class="mdi-l">Rubro</div><div class="mdi-v">${s.rubro}</div></div>
+  `;
+  document.getElementById('mtags').innerHTML=`<span class="md-tag">${s.rubro}</span><span class="md-tag">${s.pisoLabel}</span><span class="md-tag">${s.ubicacion}</span>`;
+  const pb=document.getElementById('mphone');
+  if(s.phone){pb.style.display='flex';pb.onclick=()=>window.location.href='tel:+56'+s.phone.replace(/\s/g,'');}
+  else pb.style.display='none';
+  document.getElementById('mo').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeMo(e){
+  if(e&&e.target!==document.getElementById('mo'))return;
+  document.getElementById('mo').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMo();});
+render();
+</script>
+</body>
+</html>

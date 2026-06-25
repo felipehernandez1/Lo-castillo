@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa de Pisos · Lo Castillo Vitacura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{
+  --carbon:#1c1814;--carbon2:#2a2520;
+  --gold:#c9a84c;--gold-pale:#f5f0e4;--gold-light:#e8d5a3;
+  --ivory:#faf8f4;--ivory2:#f0ece4;
+  --stone:#8a7e72;--stone-l:#c4b9ac;--stone-p:#e8e2d8;
+  --white:#fff;
+  --available:#e8f4e8;--available-b:#4a8a4a;
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fu:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fu);font-weight:300;color:var(--carbon);background:var(--ivory);overflow-x:hidden;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:var(--ivory);border-bottom:.5px solid var(--stone-p);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 32px;height:62px;}
+.nav-back{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--stone);text-decoration:none;transition:color .2s;}
+.nav-back:hover{color:var(--carbon);}
+.nav-logo a{font-family:var(--fd);font-size:19px;font-weight:300;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--carbon);text-decoration:none;display:block;text-align:center;}
+.nav-sub{font-size:8px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:2px;text-align:center;}
+.nav-r{text-align:right;}
+.nav-dir{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  text-decoration:none;display:flex;align-items:center;gap:5px;justify-content:flex-end;}
+.nav-dir:hover{color:var(--carbon);}
+
+/* HEADER */
+.hdr{background:var(--carbon);padding:44px 32px 36px;text-align:center;}
+.hdr-ey{font-size:9px;letter-spacing:.44em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.hdr-t{font-family:var(--fd);font-size:clamp(28px,4vw,44px);font-weight:300;color:var(--ivory2);margin-bottom:8px;}
+.hdr-s{font-size:12px;color:var(--stone);letter-spacing:.1em;}
+.hdr-div{width:28px;height:.5px;background:var(--gold);margin:12px auto 0;}
+
+/* LEYENDA */
+.legend{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+  padding:14px 32px;background:var(--white);border-bottom:.5px solid var(--stone-p);}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--stone);}
+.leg-dot{width:14px;height:14px;border-radius:2px;flex-shrink:0;}
+.leg-occ{background:#d4e8f4;border:.5px solid #7ab0c8;}
+.leg-avail{background:var(--available);border:.5px solid var(--available-b);}
+.leg-comm{background:#f0e8d4;border:.5px solid #c8a870;}
+.leg-circ{background:var(--stone-p);border:.5px solid var(--stone-l);border-radius:50%;}
+
+/* FLOOR TABS */
+.floor-tabs{display:flex;border-bottom:.5px solid var(--stone-p);
+  background:var(--white);overflow-x:auto;}
+.ftab{flex-shrink:0;padding:14px 20px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  cursor:pointer;color:var(--stone);border-bottom:2px solid transparent;transition:all .2s;
+  white-space:nowrap;}
+.ftab.on{color:var(--carbon);border-bottom-color:var(--gold);}
+.ftab:hover{color:var(--carbon);}
+
+/* MAP WRAPPER */
+.map-wrap{padding:24px;background:var(--ivory);min-height:500px;overflow:auto;}
+.floor-map{display:none;}
+.floor-map.on{display:block;}
+
+/* SVG LOCALS */
+.local-occ{fill:#d4e8f4;stroke:#7ab0c8;stroke-width:1;cursor:pointer;transition:fill .18s;}
+.local-occ:hover{fill:#b8d4e8;}
+.local-avail{fill:var(--available);stroke:var(--available-b);stroke-width:1;cursor:pointer;transition:fill .18s;}
+.local-avail:hover{fill:#c8e8c8;}
+.local-comm{fill:#f0e8d4;stroke:#c8a870;stroke-width:1;cursor:pointer;transition:fill .18s;}
+.local-comm:hover{fill:#e0d4b8;}
+.local-void{fill:var(--stone-p);stroke:var(--stone-l);stroke-width:.5;}
+.local-spiral{fill:none;stroke:var(--stone-l);stroke-width:1.5;}
+.local-wall{fill:var(--carbon2);}
+.local-label{font-family:var(--fu);font-size:9px;font-weight:400;fill:var(--carbon);
+  pointer-events:none;text-anchor:middle;dominant-baseline:middle;}
+.local-num{font-family:var(--fd);font-size:11px;font-weight:300;fill:var(--carbon2);
+  pointer-events:none;text-anchor:middle;dominant-baseline:middle;}
+
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(28,24,20,.72);z-index:200;
+  display:none;align-items:flex-end;justify-content:center;
+  padding:0;backdrop-filter:blur(3px);}
+.mo.open{display:flex;}
+.md{background:var(--white);width:100%;max-width:520px;max-height:70vh;
+  overflow-y:auto;border-radius:0;
+  animation:slideUp .35s var(--ease) forwards;}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.md-hdr{background:var(--carbon);padding:24px 28px 20px;position:relative;}
+.md-x{position:absolute;top:12px;right:12px;background:none;border:none;
+  cursor:pointer;color:var(--stone);font-size:18px;}
+.md-x:hover{color:var(--ivory2);}
+.md-cat{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.md-n{font-family:var(--fd);font-size:26px;font-weight:300;color:var(--ivory2);line-height:1.1;margin-bottom:4px;}
+.md-loc{font-size:10px;color:var(--stone);letter-spacing:.14em;display:flex;align-items:center;gap:5px;}
+.md-bd{padding:22px 28px;}
+.md-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;}
+.mdi{padding:10px 12px;background:var(--ivory);border:.5px solid var(--stone-p);}
+.mdi-l{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.mdi-v{font-size:12px;color:var(--carbon);}
+.md-avail{background:var(--available);border:.5px solid var(--available-b);
+  padding:16px 20px;text-align:center;margin-bottom:16px;}
+.md-avail-t{font-family:var(--fd);font-size:18px;font-weight:300;color:var(--available-b);margin-bottom:4px;}
+.md-avail-s{font-size:11px;color:var(--available-b);}
+.md-acts{display:flex;gap:8px;}
+.btn-g{flex:1;padding:11px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  background:var(--gold);color:var(--carbon);border:none;cursor:pointer;font-family:var(--fu);
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s;}
+.btn-g:hover{background:var(--gold-light);}
+.btn-o{flex:1;padding:11px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  background:transparent;color:var(--carbon);border:.5px solid var(--stone-p);
+  cursor:pointer;font-family:var(--fu);display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-o:hover{border-color:var(--gold);}
+
+/* FOOTER */
+.ft{background:var(--carbon);padding:24px 32px;display:flex;
+  justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.ft-logo{font-family:var(--fd);font-size:16px;font-weight:300;letter-spacing:.26em;text-transform:uppercase;color:var(--ivory2);}
+.ft-copy{font-size:11px;color:var(--stone);}
+.ft-link{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  text-decoration:none;display:flex;align-items:center;gap:5px;}
+
+@media(max-width:600px){
+  .nav{padding:0 16px;}
+  .map-wrap{padding:12px;}
+  .md-hdr,.md-bd{padding:18px 18px;}
+  .md-grid{grid-template-columns:1fr;}
+  .ft{padding:18px 16px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="lo-castillo.html" class="nav-back"><i class="ti ti-arrow-left"></i>Inicio</a>
+  <div class="nav-logo">
+    <a href="lo-castillo.html">Lo Castillo</a>
+    <div class="nav-sub">Vitacura · Est. 1982</div>
+  </div>
+  <div class="nav-r">
+    <a href="directorio.html" class="nav-dir"><i class="ti ti-list" style="font-size:13px"></i>Directorio</a>
+  </div>
+</nav>
+
+<header class="hdr">
+  <p class="hdr-ey">Plano interactivo</p>
+  <h1 class="hdr-t" style="font-family:'Cormorant Garamond',serif">Mapa del caracol</h1>
+  <p class="hdr-s">Toca cualquier local para ver información · 5 niveles</p>
+  <div class="hdr-div"></div>
+</header>
+
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot leg-occ"></div>Con tienda</div>
+  <div class="leg-item"><div class="leg-dot leg-avail"></div>Disponible para arriendo</div>
+  <div class="leg-item"><div class="leg-dot leg-comm"></div>Área común</div>
+  <div class="leg-item"><div class="leg-dot leg-circ"></div>Núcleo / Caracol</div>
+</div>
+
+<div class="floor-tabs">
+  <div class="ftab on" data-floor="-1">Subterráneo -1</div>
+  <div class="ftab" data-floor="1">Piso 1</div>
+  <div class="ftab" data-floor="2">Piso 2</div>
+  <div class="ftab" data-floor="3">Piso 3</div>
+  <div class="ftab" data-floor="-2">Subterráneo -2</div>
+</div>
+
+<div class="map-wrap">
+
+  <!-- ═══════════════════════════════════════
+       SUBTERRÁNEO -1 (el más completo del Excel)
+       Geometría basada en plano: dos caracoles
+       conectados por pasillo central, locales laterales
+       ═══════════════════════════════════════ -->
+  <div class="floor-map on" id="floor--1">
+    <svg viewBox="0 0 700 900" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+
+      <!-- TÍTULO PISO -->
+      <text x="350" y="22" text-anchor="middle" font-family="'Cormorant Garamond',serif"
+        font-size="14" font-weight="300" fill="#8a7e72" letter-spacing="3">SUBTERRÁNEO -1</text>
+
+      <!-- ── CARACOL NORTE ─────────────────── -->
+      <!-- Círculo principal norte -->
+      <circle cx="230" cy="200" r="95" class="local-void"/>
+      <circle cx="230" cy="200" r="60" fill="#e8e2d8" stroke="#c4b9ac" stroke-width="1"/>
+      <circle cx="230" cy="200" r="25" fill="var(--carbon2)"/>
+      <text x="230" y="196" class="local-label" fill="#f0ece4" font-size="8">NÚCLEO</text>
+      <text x="230" y="207" class="local-label" fill="#c9a84c" font-size="7">NORTE</text>
+
+      <!-- LOCALES CARACOL NORTE — lado derecho -->
+      <rect x="335" y="120" width="80" height="50" rx="2" class="local-occ" onclick="openLocal('LOC-052')"/>
+      <text x="375" y="143" class="local-num">52</text>
+      <text x="375" y="155" class="local-label">Candelaria</text>
+
+      <rect x="335" y="175" width="80" height="50" rx="2" class="local-occ" onclick="openLocal('LOC-053')"/>
+      <text x="375" y="198" class="local-num">53</text>
+      <text x="375" y="210" class="local-label">Martillera</text>
+
+      <rect x="335" y="230" width="80" height="50" rx="2" class="local-occ" onclick="openLocal('LOC-055')"/>
+      <text x="375" y="253" class="local-num">55</text>
+      <text x="375" y="265" class="local-label">J. Roman</text>
+
+      <rect x="335" y="285" width="80" height="50" rx="2" class="local-occ" onclick="openLocal('LOC-056')"/>
+      <text x="375" y="308" class="local-num">56</text>
+      <text x="375" y="320" class="local-label">Cost. Musa</text>
+
+      <!-- LOCALES CARACOL NORTE — lado izquierdo -->
+      <rect x="80" y="120" width="75" height="50" rx="2" class="local-occ" onclick="openLocal('LOC-062')"/>
+      <text x="117" y="143" class="local-num">62</text>
+      <text x="117" y="155" class="local-label">Me Visto</text>
+
+      <rect x="80" y="175" width="75" height="50" rx="2" class="local-avail"/>
+      <text x="117" y="202" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <rect x="80" y="230" width="75" height="50" rx="2" class="local-occ" onclick="openLocal('LOC-059')"/>
+      <text x="117" y="253" class="local-num">59</text>
+      <text x="117" y="265" class="local-label">Vestuario</text>
+
+      <rect x="80" y="285" width="75" height="50" rx="2" class="local-occ" onclick="openLocal('LOC-007')"/>
+      <text x="117" y="308" class="local-num">07</text>
+      <text x="117" y="320" class="local-label">Antigüed.</text>
+
+      <!-- PASILLO CENTRAL NORTE -->
+      <rect x="160" y="345" width="155" height="30" class="local-comm" rx="2"/>
+      <text x="237" y="364" class="local-label">PASILLO CENTRAL</text>
+
+      <!-- ── CARACOL SUR ──────────────────── -->
+      <circle cx="230" cy="560" r="95" class="local-void"/>
+      <circle cx="230" cy="560" r="60" fill="#e8e2d8" stroke="#c4b9ac" stroke-width="1"/>
+      <circle cx="230" cy="560" r="25" fill="var(--carbon2)"/>
+      <text x="230" y="556" class="local-label" fill="#f0ece4" font-size="8">NÚCLEO</text>
+      <text x="230" y="567" class="local-label" fill="#c9a84c" font-size="7">SUR</text>
+
+      <!-- LOCALES CARACOL SUR — lado derecho -->
+      <rect x="335" y="460" width="80" height="48" rx="2" class="local-occ" onclick="openLocal('LOC-008')"/>
+      <text x="375" y="481" class="local-num">08</text>
+      <text x="375" y="493" class="local-label">M. Patagon</text>
+
+      <rect x="335" y="513" width="80" height="48" rx="2" class="local-occ" onclick="openLocal('LOC-009')"/>
+      <text x="375" y="534" class="local-num">09</text>
+      <text x="375" y="546" class="local-label">Sol Costura</text>
+
+      <rect x="335" y="566" width="80" height="48" rx="2" class="local-occ" onclick="openLocal('LOC-011')"/>
+      <text x="375" y="587" class="local-num">11</text>
+      <text x="375" y="599" class="local-label">Tarot</text>
+
+      <rect x="335" y="619" width="80" height="48" rx="2" class="local-occ" onclick="openLocal('LOC-012')"/>
+      <text x="375" y="640" class="local-num">12</text>
+      <text x="375" y="652" class="local-label">La Relojería</text>
+
+      <!-- LOCALES CARACOL SUR — lado izquierdo -->
+      <rect x="80" y="460" width="75" height="48" rx="2" class="local-occ" onclick="openLocal('LOC-013')"/>
+      <text x="117" y="481" class="local-num">13</text>
+      <text x="117" y="493" class="local-label">C. Mendoza</text>
+
+      <rect x="80" y="513" width="75" height="48" rx="2" class="local-occ" onclick="openLocal('LOC-015')"/>
+      <text x="117" y="534" class="local-num">15</text>
+      <text x="117" y="546" class="local-label">Angoli</text>
+
+      <rect x="80" y="566" width="75" height="48" rx="2" class="local-avail"/>
+      <text x="117" y="593" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <rect x="80" y="619" width="75" height="48" rx="2" class="local-avail"/>
+      <text x="117" y="646" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <!-- ── PASILLO DERECHO (locales numerados altos) -->
+      <text x="520" y="22" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="9" fill="#8a7e72" letter-spacing="2">PASILLO</text>
+
+      <rect x="440" y="80" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-100')"/>
+      <text x="477" y="100" class="local-num">100</text>
+      <text x="477" y="112" class="local-label">Alfombras</text>
+
+      <rect x="440" y="129" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-102')"/>
+      <text x="477" y="149" class="local-num">102</text>
+      <text x="477" y="161" class="local-label">Serv. Estufas</text>
+
+      <rect x="440" y="178" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-105')"/>
+      <text x="477" y="198" class="local-num">105</text>
+      <text x="477" y="210" class="local-label">C. Comuecan</text>
+
+      <rect x="440" y="227" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-107')"/>
+      <text x="477" y="247" class="local-num">107</text>
+      <text x="477" y="259" class="local-label">T. Norys</text>
+
+      <rect x="440" y="276" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-109')"/>
+      <text x="477" y="296" class="local-num">109</text>
+      <text x="477" y="308" class="local-label">Lumina Home</text>
+
+      <rect x="440" y="325" width="75" height="44" rx="2" class="local-avail"/>
+      <text x="477" y="350" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <rect x="440" y="374" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-122')"/>
+      <text x="477" y="394" class="local-num">122</text>
+      <text x="477" y="406" class="local-label">Lib. Vitacura</text>
+
+      <rect x="440" y="423" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-123')"/>
+      <text x="477" y="443" class="local-num">123</text>
+      <text x="477" y="455" class="local-label">Los Retoños</text>
+
+      <rect x="440" y="472" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-125')"/>
+      <text x="477" y="492" class="local-num">125</text>
+      <text x="477" y="504" class="local-label">C. Carmen</text>
+
+      <rect x="440" y="521" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-127')"/>
+      <text x="477" y="541" class="local-num">127</text>
+      <text x="477" y="553" class="local-label">Cerrajería</text>
+
+      <rect x="440" y="570" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-152B')"/>
+      <text x="477" y="590" class="local-num">152B</text>
+      <text x="477" y="602" class="local-label">Cadis Joyas</text>
+
+      <rect x="440" y="619" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-142')"/>
+      <text x="477" y="639" class="local-num">142</text>
+      <text x="477" y="651" class="local-label">M. Patagon 2</text>
+
+      <!-- ASCENSOR / SERVICIOS -->
+      <rect x="540" y="390" width="55" height="55" rx="4" class="local-comm"/>
+      <text x="567" y="414" class="local-label">ASCEN-</text>
+      <text x="567" y="426" class="local-label">SOR</text>
+
+      <rect x="440" y="700" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-128')"/>
+      <text x="477" y="720" class="local-num">128</text>
+      <text x="477" y="732" class="local-label">A. Caballero</text>
+
+      <rect x="440" y="749" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-131')"/>
+      <text x="477" y="769" class="local-num">131</text>
+      <text x="477" y="781" class="local-label">Solarium</text>
+
+      <!-- PASILLO INFERIOR — locales 200 -->
+      <rect x="80" y="720" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-200')"/>
+      <text x="117" y="740" class="local-num">200</text>
+      <text x="117" y="752" class="local-label">Timbercret</text>
+
+      <rect x="160" y="720" width="75" height="44" rx="2" class="local-avail"/>
+      <text x="197" y="745" class="local-label" fill="var(--available-b)">DISP.</text>
+
+      <rect x="240" y="720" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-140-B')"/>
+      <text x="277" y="740" class="local-num">140B</text>
+      <text x="277" y="752" class="local-label">Hilo Noble</text>
+
+      <rect x="320" y="720" width="75" height="44" rx="2" class="local-avail"/>
+      <text x="357" y="745" class="local-label" fill="var(--available-b)">DISP.</text>
+
+      <!-- CONEXIÓN entre caracoles -->
+      <rect x="155" y="345" width="20" height="215" fill="var(--stone-p)" stroke="none"/>
+      <rect x="320" y="345" width="20" height="215" fill="var(--stone-p)" stroke="none"/>
+
+      <!-- LÍNEA PASILLO CENTRAL -->
+      <line x1="0" y1="390" x2="155" y2="390" stroke="var(--stone-p)" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="340" y1="390" x2="430" y2="390" stroke="var(--stone-p)" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- NORTE indicator -->
+      <text x="650" y="30" text-anchor="middle" font-family="'Cormorant Garamond',serif"
+        font-size="22" font-weight="300" fill="var(--gold)">N</text>
+      <line x1="650" y1="35" x2="650" y2="55" stroke="var(--gold)" stroke-width="1"/>
+      <polygon points="650,55 645,70 650,65 655,70" fill="var(--gold)"/>
+
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PISO 1
+       ═══════════════════════════════════════ -->
+  <div class="floor-map" id="floor-1">
+    <svg viewBox="0 0 700 800" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+      <text x="350" y="22" text-anchor="middle" font-family="'Cormorant Garamond',serif"
+        font-size="14" font-weight="300" fill="#8a7e72" letter-spacing="3">PISO 1</text>
+
+      <!-- CARACOL NORTE -->
+      <circle cx="200" cy="180" r="85" class="local-void"/>
+      <circle cx="200" cy="180" r="52" fill="#e8e2d8" stroke="#c4b9ac" stroke-width="1"/>
+      <circle cx="200" cy="180" r="22" fill="var(--carbon2)"/>
+      <text x="200" y="176" class="local-label" fill="#f0ece4" font-size="7">CARACOL</text>
+      <text x="200" y="186" class="local-label" fill="#c9a84c" font-size="7">NORTE</text>
+
+      <!-- Locales alrededor caracol norte -->
+      <rect x="295" y="100" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-018')"/>
+      <text x="334" y="120" class="local-num">018</text>
+      <text x="334" y="132" class="local-label">Mery Nell</text>
+
+      <rect x="295" y="150" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-019')"/>
+      <text x="334" y="170" class="local-num">019</text>
+      <text x="334" y="182" class="local-label">Casa India</text>
+
+      <rect x="295" y="200" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-021')"/>
+      <text x="334" y="220" class="local-num">021</text>
+      <text x="334" y="232" class="local-label">Fadici</text>
+
+      <rect x="295" y="250" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-022')"/>
+      <text x="334" y="270" class="local-num">022</text>
+      <text x="334" y="282" class="local-label">Punto App</text>
+
+      <rect x="50" y="100" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-023')"/>
+      <text x="89" y="120" class="local-num">023</text>
+      <text x="89" y="132" class="local-label">Sirus Joyas</text>
+
+      <rect x="50" y="150" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-025')"/>
+      <text x="89" y="170" class="local-num">025</text>
+      <text x="89" y="182" class="local-label">Home Sweet</text>
+
+      <rect x="50" y="200" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-027')"/>
+      <text x="89" y="220" class="local-num">027</text>
+      <text x="89" y="232" class="local-label">Canutton</text>
+
+      <rect x="50" y="250" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-028')"/>
+      <text x="89" y="270" class="local-num">028</text>
+      <text x="89" y="282" class="local-label">Casa India 2</text>
+
+      <!-- CARACOL SUR -->
+      <circle cx="200" cy="510" r="85" class="local-void"/>
+      <circle cx="200" cy="510" r="52" fill="#e8e2d8" stroke="#c4b9ac" stroke-width="1"/>
+      <circle cx="200" cy="510" r="22" fill="var(--carbon2)"/>
+      <text x="200" y="506" class="local-label" fill="#f0ece4" font-size="7">CARACOL</text>
+      <text x="200" y="516" class="local-label" fill="#c9a84c" font-size="7">SUR</text>
+
+      <!-- Locales alrededor caracol sur -->
+      <rect x="295" y="430" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-064')"/>
+      <text x="334" y="450" class="local-num">064</text>
+      <text x="334" y="462" class="local-label">Antigüed.</text>
+
+      <rect x="295" y="480" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-067')"/>
+      <text x="334" y="500" class="local-num">067</text>
+      <text x="334" y="512" class="local-label">Decoración</text>
+
+      <rect x="295" y="530" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-070')"/>
+      <text x="334" y="550" class="local-num">070</text>
+      <text x="334" y="562" class="local-label">Platería LC</text>
+
+      <rect x="295" y="580" width="78" height="45" rx="2" class="local-avail"/>
+      <text x="334" y="607" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <rect x="50" y="430" width="78" height="45" rx="2" class="local-occ" onclick="openLocal('LOC-074')"/>
+      <text x="89" y="450" class="local-num">074</text>
+      <text x="89" y="462" class="local-label">C. Bonino</text>
+
+      <rect x="50" y="480" width="78" height="45" rx="2" class="local-avail"/>
+      <text x="89" y="507" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <rect x="50" y="530" width="78" height="45" rx="2" class="local-avail"/>
+      <text x="89" y="557" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <rect x="50" y="580" width="78" height="45" rx="2" class="local-avail"/>
+      <text x="89" y="607" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <!-- PASILLO DERECHO Piso 1 -->
+      <rect x="420" y="80" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-138')"/>
+      <text x="457" y="100" class="local-num">138</text>
+      <text x="457" y="112" class="local-label">C. Santiago</text>
+
+      <rect x="420" y="129" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-140')"/>
+      <text x="457" y="149" class="local-num">140</text>
+      <text x="457" y="161" class="local-label">B. Tiempo</text>
+
+      <rect x="420" y="178" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-144')"/>
+      <text x="457" y="198" class="local-num">144</text>
+      <text x="457" y="210" class="local-label">La Josefa</text>
+
+      <rect x="420" y="227" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-149')"/>
+      <text x="457" y="247" class="local-num">149</text>
+      <text x="457" y="259" class="local-label">Romans Exp.</text>
+
+      <rect x="420" y="276" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-150A')"/>
+      <text x="457" y="296" class="local-num">150A</text>
+      <text x="457" y="308" class="local-label">C. Bonino</text>
+
+      <rect x="420" y="325" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-151A')"/>
+      <text x="457" y="345" class="local-num">151A</text>
+      <text x="457" y="357" class="local-label">Lo-Retta</text>
+
+      <rect x="420" y="374" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-152A')"/>
+      <text x="457" y="394" class="local-num">152A</text>
+      <text x="457" y="406" class="local-label">Direct Wines</text>
+
+      <rect x="420" y="423" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-156')"/>
+      <text x="457" y="443" class="local-num">156</text>
+      <text x="457" y="455" class="local-label">T. Erika</text>
+
+      <!-- Ascensor + República Gaucha lateral -->
+      <rect x="510" y="390" width="55" height="50" rx="3" class="local-comm"/>
+      <text x="537" y="411" class="local-label">ASCEN-</text>
+      <text x="537" y="423" class="local-label">SOR</text>
+
+      <rect x="420" y="560" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-132')"/>
+      <text x="457" y="580" class="local-num">132</text>
+      <text x="457" y="592" class="local-label">Rep. Gaucha</text>
+
+      <rect x="420" y="610" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-145')"/>
+      <text x="457" y="630" class="local-num">145</text>
+      <text x="457" y="642" class="local-label">C. Bonino 3</text>
+
+      <rect x="420" y="660" width="75" height="44" rx="2" class="local-occ" onclick="openLocal('LOC-148')"/>
+      <text x="457" y="680" class="local-num">148</text>
+      <text x="457" y="692" class="local-label">Phone House</text>
+
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PISO 2
+       ═══════════════════════════════════════ -->
+  <div class="floor-map" id="floor-2">
+    <svg viewBox="0 0 700 820" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+      <text x="350" y="22" text-anchor="middle" font-family="'Cormorant Garamond',serif"
+        font-size="14" font-weight="300" fill="#8a7e72" letter-spacing="3">PISO 2</text>
+
+      <!-- CARACOL NORTE -->
+      <circle cx="200" cy="175" r="82" class="local-void"/>
+      <circle cx="200" cy="175" r="50" fill="#e8e2d8" stroke="#c4b9ac" stroke-width="1"/>
+      <circle cx="200" cy="175" r="20" fill="var(--carbon2)"/>
+      <text x="200" y="171" class="local-label" fill="#f0ece4" font-size="7">CARACOL</text>
+      <text x="200" y="181" class="local-label" fill="#c9a84c" font-size="7">NORTE</text>
+
+      <rect x="292" y="100" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-033')"/>
+      <text x="329" y="119" class="local-num">033</text>
+      <text x="329" y="131" class="local-label">M. Ordenes</text>
+
+      <rect x="292" y="147" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-034')"/>
+      <text x="329" y="166" class="local-num">034</text>
+      <text x="329" y="178" class="local-label">L'Artisan</text>
+
+      <rect x="292" y="194" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-035')"/>
+      <text x="329" y="213" class="local-num">035</text>
+      <text x="329" y="225" class="local-label">Antique Joyas</text>
+
+      <rect x="292" y="241" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-038')"/>
+      <text x="329" y="260" class="local-num">038</text>
+      <text x="329" y="272" class="local-label">Grumet Joya</text>
+
+      <rect x="52" y="100" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-039')"/>
+      <text x="89" y="119" class="local-num">039</text>
+      <text x="89" y="131" class="local-label">Casa Palau</text>
+
+      <rect x="52" y="147" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-041')"/>
+      <text x="89" y="166" class="local-num">041</text>
+      <text x="89" y="178" class="local-label">Taller Joyas</text>
+
+      <rect x="52" y="194" width="75" height="42" rx="2" class="local-avail"/>
+      <text x="89" y="219" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <rect x="52" y="241" width="75" height="42" rx="2" class="local-avail"/>
+      <text x="89" y="266" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <!-- CARACOL SUR P2 -->
+      <circle cx="200" cy="510" r="82" class="local-void"/>
+      <circle cx="200" cy="510" r="50" fill="#e8e2d8" stroke="#c4b9ac" stroke-width="1"/>
+      <circle cx="200" cy="510" r="20" fill="var(--carbon2)"/>
+      <text x="200" y="506" class="local-label" fill="#f0ece4" font-size="7">CARACOL</text>
+      <text x="200" y="516" class="local-label" fill="#c9a84c" font-size="7">SUR</text>
+
+      <rect x="292" y="440" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-077')"/>
+      <text x="329" y="459" class="local-num">077</text>
+      <text x="329" y="471" class="local-label">S. Belleza</text>
+
+      <rect x="292" y="487" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-078')"/>
+      <text x="329" y="506" class="local-num">078</text>
+      <text x="329" y="518" class="local-label">C. Santiago</text>
+
+      <rect x="292" y="534" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-080')"/>
+      <text x="329" y="553" class="local-num">080</text>
+      <text x="329" y="565" class="local-label">Violetta</text>
+
+      <rect x="292" y="581" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-081')"/>
+      <text x="329" y="600" class="local-num">081</text>
+      <text x="329" y="612" class="local-label">Success</text>
+
+      <rect x="52" y="440" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-083')"/>
+      <text x="89" y="459" class="local-num">083</text>
+      <text x="89" y="471" class="local-label">Pelq. Barov</text>
+
+      <rect x="52" y="487" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-084')"/>
+      <text x="89" y="506" class="local-num">084</text>
+      <text x="89" y="518" class="local-label">Talabartería</text>
+
+      <rect x="52" y="534" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-086')"/>
+      <text x="89" y="553" class="local-num">086</text>
+      <text x="89" y="565" class="local-label">T. Orfebre</text>
+
+      <rect x="52" y="581" width="75" height="42" rx="2" class="local-avail"/>
+      <text x="89" y="606" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <!-- PASILLO DERECHO P2 -->
+      <rect x="420" y="80" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-163')"/>
+      <text x="457" y="99" class="local-num">163</text>
+      <text x="457" y="111" class="local-label">S. Godoy</text>
+
+      <rect x="420" y="127" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-164')"/>
+      <text x="457" y="146" class="local-num">164</text>
+      <text x="457" y="158" class="local-label">Patitas</text>
+
+      <rect x="420" y="174" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-165')"/>
+      <text x="457" y="193" class="local-num">165</text>
+      <text x="457" y="205" class="local-label">Don Dog</text>
+
+      <rect x="420" y="221" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-167')"/>
+      <text x="457" y="240" class="local-num">167</text>
+      <text x="457" y="252" class="local-label">La Maestría</text>
+
+      <rect x="420" y="268" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-168')"/>
+      <text x="457" y="287" class="local-num">168</text>
+      <text x="457" y="299" class="local-label">Veterinaria</text>
+
+      <rect x="420" y="315" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-169')"/>
+      <text x="457" y="334" class="local-num">169</text>
+      <text x="457" y="346" class="local-label">Racoontron.</text>
+
+      <rect x="420" y="362" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-171')"/>
+      <text x="457" y="381" class="local-num">171</text>
+      <text x="457" y="393" class="local-label">M. Fernández</text>
+
+      <rect x="420" y="409" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-173')"/>
+      <text x="457" y="428" class="local-num">173</text>
+      <text x="457" y="440" class="local-label">Cadis Joyas</text>
+
+      <rect x="420" y="490" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-179')"/>
+      <text x="457" y="509" class="local-num">179</text>
+      <text x="457" y="521" class="local-label">Pelq. Bon</text>
+
+      <rect x="420" y="537" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-182')"/>
+      <text x="457" y="556" class="local-num">182</text>
+      <text x="457" y="568" class="local-label">Direct Wines</text>
+
+      <rect x="420" y="584" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-184')"/>
+      <text x="457" y="603" class="local-num">184</text>
+      <text x="457" y="615" class="local-label">MMOD</text>
+
+      <rect x="420" y="631" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-186')"/>
+      <text x="457" y="650" class="local-num">186</text>
+      <text x="457" y="662" class="local-label">F. Saravia</text>
+
+      <!-- ASCENSOR P2 -->
+      <rect x="510" y="385" width="55" height="48" rx="3" class="local-comm"/>
+      <text x="537" y="405" class="local-label">ASCEN-</text>
+      <text x="537" y="417" class="local-label">SOR</text>
+
+      <rect x="420" y="700" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-147')"/>
+      <text x="457" y="719" class="local-num">147</text>
+      <text x="457" y="731" class="local-label">Joyas Ltda</text>
+
+      <rect x="420" y="748" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-177')"/>
+      <text x="457" y="767" class="local-num">177</text>
+      <text x="457" y="779" class="local-label">Art. Jockey</text>
+
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PISO 3
+       ═══════════════════════════════════════ -->
+  <div class="floor-map" id="floor-3">
+    <svg viewBox="0 0 700 680" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+      <text x="350" y="22" text-anchor="middle" font-family="'Cormorant Garamond',serif"
+        font-size="14" font-weight="300" fill="#8a7e72" letter-spacing="3">PISO 3</text>
+
+      <!-- CARACOL NORTE P3 -->
+      <circle cx="200" cy="175" r="80" class="local-void"/>
+      <circle cx="200" cy="175" r="48" fill="#e8e2d8" stroke="#c4b9ac" stroke-width="1"/>
+      <circle cx="200" cy="175" r="20" fill="var(--carbon2)"/>
+      <text x="200" y="171" class="local-label" fill="#f0ece4" font-size="7">CARACOL</text>
+      <text x="200" y="181" class="local-label" fill="#c9a84c" font-size="7">NORTE</text>
+
+      <rect x="290" y="100" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-043')"/>
+      <text x="327" y="119" class="local-num">043</text>
+      <text x="327" y="131" class="local-label">Para mi Bebé</text>
+
+      <rect x="290" y="147" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-045')"/>
+      <text x="327" y="166" class="local-num">045</text>
+      <text x="327" y="178" class="local-label">Fiero Rest.</text>
+
+      <rect x="290" y="194" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-050')"/>
+      <text x="327" y="213" class="local-num">050</text>
+      <text x="327" y="225" class="local-label">Instr. Musical</text>
+
+      <rect x="290" y="241" width="75" height="42" rx="2" class="local-avail"/>
+      <text x="327" y="266" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <rect x="52" y="100" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-094')"/>
+      <text x="89" y="119" class="local-num">094</text>
+      <text x="89" y="131" class="local-label">Disp. Botánico</text>
+
+      <rect x="52" y="147" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-096')"/>
+      <text x="89" y="166" class="local-num">096</text>
+      <text x="89" y="178" class="local-label">Taller Joyas</text>
+
+      <rect x="52" y="194" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-099')"/>
+      <text x="89" y="213" class="local-num">099</text>
+      <text x="89" y="225" class="local-label">T. Joyas 2</text>
+
+      <rect x="52" y="241" width="75" height="42" rx="2" class="local-avail"/>
+      <text x="89" y="266" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <!-- CARACOL SUR P3 — Restaurantes + Miel Cruda -->
+      <circle cx="200" cy="480" r="80" class="local-void"/>
+      <circle cx="200" cy="480" r="48" fill="#e8e2d8" stroke="#c4b9ac" stroke-width="1"/>
+      <circle cx="200" cy="480" r="20" fill="var(--carbon2)"/>
+      <text x="200" y="476" class="local-label" fill="#f0ece4" font-size="7">CARACOL</text>
+      <text x="200" y="486" class="local-label" fill="#c9a84c" font-size="7">SUR</text>
+
+      <rect x="290" y="410" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-089')"/>
+      <text x="327" y="429" class="local-num">089</text>
+      <text x="327" y="441" class="local-label">Zapatetes</text>
+
+      <rect x="290" y="457" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-091')"/>
+      <text x="327" y="476" class="local-num">091</text>
+      <text x="327" y="488" class="local-label">C. Estética</text>
+
+      <rect x="290" y="504" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-092')"/>
+      <text x="327" y="523" class="local-num">092</text>
+      <text x="327" y="535" class="local-label">Vicenza Joya</text>
+
+      <rect x="290" y="551" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-205')"/>
+      <text x="327" y="570" class="local-num">205</text>
+      <text x="327" y="582" class="local-label">Miel Cruda</text>
+
+      <rect x="52" y="410" width="75" height="42" rx="2" class="local-occ" onclick="openLocal('LOC-192')"/>
+      <text x="89" y="429" class="local-num">192</text>
+      <text x="89" y="441" class="local-label">Fiero Rest. 2</text>
+
+      <rect x="52" y="457" width="75" height="42" rx="2" class="local-avail"/>
+      <text x="89" y="482" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <rect x="52" y="504" width="75" height="42" rx="2" class="local-avail"/>
+      <text x="89" y="529" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <rect x="52" y="551" width="75" height="42" rx="2" class="local-avail"/>
+      <text x="89" y="576" class="local-label" fill="var(--available-b)">DISPONIBLE</text>
+
+      <!-- TERRAZA indicador -->
+      <rect x="380" y="460" width="120" height="80" rx="4" fill="none" stroke="var(--gold)" stroke-width="1" stroke-dasharray="5,3"/>
+      <text x="440" y="496" class="local-label" fill="var(--gold)">TERRAZA</text>
+      <text x="440" y="510" class="local-label" fill="var(--stone)">Fiero Restaurant</text>
+
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SUBTERRÁNEO -2
+       ═══════════════════════════════════════ -->
+  <div class="floor-map" id="floor--2">
+    <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+      <text x="350" y="22" text-anchor="middle" font-family="'Cormorant Garamond',serif"
+        font-size="14" font-weight="300" fill="#8a7e72" letter-spacing="3">SUBTERRÁNEO -2</text>
+
+      <!-- Área principal - estacionamiento + servicios -->
+      <rect x="40" y="50" width="460" height="300" rx="4" fill="#f0ece4" stroke="var(--stone-p)" stroke-width="1"/>
+      <text x="270" y="140" text-anchor="middle" font-family="'Cormorant Garamond',serif"
+        font-size="20" font-weight="300" fill="var(--stone-l)">ESTACIONAMIENTO</text>
+      <text x="270" y="162" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" fill="var(--stone-l)" letter-spacing="2">ÁREA PRINCIPAL</text>
+
+      <!-- Teatro Coke -->
+      <rect x="80" y="200" width="120" height="70" rx="4" class="local-comm" onclick="openLocal('LOC-002')"/>
+      <text x="140" y="229" class="local-num">002</text>
+      <text x="140" y="243" class="local-label">Teatro Coke</text>
+      <text x="140" y="257" class="local-label">Entretenimiento</text>
+
+      <!-- Platinum -->
+      <rect x="220" y="200" width="100" height="70" rx="4" class="local-comm"/>
+      <text x="270" y="232" class="local-num">001</text>
+      <text x="270" y="246" class="local-label">Platinum</text>
+
+      <!-- Karoma Restaurant -->
+      <rect x="340" y="200" width="100" height="70" rx="4" class="local-occ" onclick="openLocal('LOC-208')"/>
+      <text x="390" y="229" class="local-num">208</text>
+      <text x="390" y="243" class="local-label">Karoma</text>
+      <text x="390" y="257" class="local-label">Restaurant</text>
+
+      <!-- RAMPA entrada -->
+      <path d="M 40 350 L 40 390 L 500 390 L 500 350" fill="none" stroke="var(--stone-l)" stroke-width="1" stroke-dasharray="6,3"/>
+      <text x="270" y="380" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="9" fill="var(--stone-l)" letter-spacing="2">RAMPA DE ACCESO VEHICULAR</text>
+
+      <text x="350" y="390" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="9" fill="var(--stone)" letter-spacing="1">Acceso desde Candelaria Goyenechea</text>
+
+    </svg>
+  </div>
+
+</div><!-- end map-wrap -->
+
+<!-- MODAL FICHA -->
+<div class="mo" id="mo" onclick="closeMo(event)">
+  <div class="md">
+    <div class="md-hdr">
+      <button class="md-x" onclick="closeMo()"><i class="ti ti-x"></i></button>
+      <div class="md-cat" id="mcat"></div>
+      <div class="md-n" id="mname" style="font-family:'Cormorant Garamond',serif"></div>
+      <div class="md-loc"><i class="ti ti-map-pin" style="font-size:12px"></i><span id="mloc"></span></div>
+    </div>
+    <div class="md-bd">
+      <div id="mavail" style="display:none" class="md-avail">
+        <div class="md-avail-t serif">Local disponible para arriendo</div>
+        <div class="md-avail-s">Contáctenos para conocer condiciones y metraje</div>
+      </div>
+      <div class="md-grid" id="mgrid"></div>
+      <div class="md-acts">
+        <button class="btn-g" id="mphone" style="display:none"><i class="ti ti-phone"></i>Llamar</button>
+        <a href="directorio.html" class="btn-o" style="text-decoration:none">
+          <i class="ti ti-list"></i>Ver directorio
+        </a>
+        <button class="btn-o" onclick="closeMo()"><i class="ti ti-x"></i>Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="ft">
+  <div class="ft-logo">Lo Castillo</div>
+  <div class="ft-copy">© 2025 · Candelaria Goyenechea 3820, Vitacura</div>
+  <a href="lo-castillo.html" class="ft-link"><i class="ti ti-home" style="font-size:13px"></i>Inicio</a>
+</footer>
+
+<script>
+// Datos reales del Excel
+const STORES = {
+  'LOC-002':{name:'Teatro Coke',rubro:'Entretenimiento',piso:'Subterráneo -2',local:'LOC-002',phone:'9 7632 1608',avail:false},
+  'LOC-005':{name:'Bazar Monic',rubro:'Bazar',piso:'Subterráneo -1',local:'LOC-005',phone:'9 8221 3767',avail:false},
+  'LOC-007':{name:'Antigüedades',rubro:'Antigüedades',piso:'Subterráneo -1',local:'LOC-007',phone:'9 9801 7074',avail:false},
+  'LOC-008':{name:'Mundo Patagon',rubro:'Cuchillos artesanales',piso:'Subterráneo -1',local:'LOC-008',phone:'9 7806 5240',avail:false},
+  'LOC-009':{name:'Sol Costura',rubro:'Costura',piso:'Subterráneo -1',local:'LOC-009',phone:'9 7729 8192',avail:false},
+  'LOC-011':{name:'Tarot',rubro:'Servicios',piso:'Subterráneo -1',local:'LOC-011',phone:'9 3406 8008',avail:false},
+  'LOC-012':{name:'La Relojería',rubro:'Relojería',piso:'Subterráneo -1',local:'LOC-012',phone:'9 7564 7048',avail:false},
+  'LOC-013':{name:'Confecciones Mendoza',rubro:'Costura',piso:'Subterráneo -1',local:'LOC-013',phone:'9 9827 0892',avail:false},
+  'LOC-015':{name:'Angoli',rubro:'Vestuario',piso:'Subterráneo -1',local:'LOC-015',phone:'9 84025940',avail:false},
+  'LOC-018':{name:'Mery Nell',rubro:'Vestuario',piso:'Piso 1',local:'LOC-018',phone:'9 8682 7722',avail:false},
+  'LOC-019':{name:'Casa de la India',rubro:'Joyería',piso:'Piso 1',local:'LOC-019',phone:'9 3437 1157',avail:false},
+  'LOC-021':{name:'Fadici',rubro:'Vestuario',piso:'Piso 1',local:'LOC-021',phone:'9 3093 7739',avail:false},
+  'LOC-022':{name:'Punto App',rubro:'Telefonía',piso:'Piso 1',local:'LOC-022',phone:'9 6137 7548',avail:false},
+  'LOC-023':{name:'Sirus Joyas',rubro:'Bisutería',piso:'Piso 1',local:'LOC-023',phone:'9 9801 1192',avail:false},
+  'LOC-025':{name:'Home Sweet Home',rubro:'Hogar y Decoración',piso:'Piso 1',local:'LOC-025',phone:'9 8900 8589',avail:false},
+  'LOC-027':{name:'Tienda Canutton',rubro:'Vestuario',piso:'Piso 1',local:'LOC-027',phone:'9 9335 6250',avail:false},
+  'LOC-028':{name:'Casa de la India (2)',rubro:'Joyería',piso:'Piso 1',local:'LOC-028',phone:'9 3437 1157',avail:false},
+  'LOC-033':{name:'Marisol Ordenes — Novias',rubro:'Vestidos de novia',piso:'Piso 2',local:'LOC-033',phone:'9 95993772',avail:false},
+  'LOC-034':{name:"L'Artisan",rubro:'Joyería',piso:'Piso 2',local:'LOC-034',phone:'9 9895 6815',avail:false},
+  'LOC-035':{name:'Antique Joyas',rubro:'Joyería',piso:'Piso 2',local:'LOC-035',phone:'9 9989 2789',avail:false},
+  'LOC-038':{name:'Grumet Joyería',rubro:'Joyería',piso:'Piso 2',local:'LOC-038',phone:'9 9240 0737',avail:false},
+  'LOC-039':{name:'Casa Palau',rubro:'Joyería',piso:'Piso 2',local:'LOC-039',phone:'9 8502 1222',avail:false},
+  'LOC-041':{name:'Taller de Joyas',rubro:'Taller Orfebre',piso:'Piso 2',local:'LOC-041',phone:'9 8890 5566',avail:false},
+  'LOC-043':{name:'Para Mi Bebé',rubro:'Artículos para niños',piso:'Piso 3',local:'LOC-043',phone:'9 6673 8521',avail:false},
+  'LOC-045':{name:'Fiero Restaurant',rubro:'Restaurante',piso:'Piso 3',local:'LOC-045',phone:'974791897',avail:false},
+  'LOC-050':{name:'Instrumentos Musicales',rubro:'Música',piso:'Piso 3',local:'LOC-050',phone:'9 7808 4611',avail:false},
+  'LOC-052':{name:'Candelaria Bar',rubro:'Entretenimiento',piso:'Subterráneo -1',local:'LOC-052',phone:'9 5118 7126',avail:false},
+  'LOC-053':{name:'Martillera Pública',rubro:'Antigüedades',piso:'Subterráneo -1',local:'LOC-053',phone:'9 8248 9506',avail:false},
+  'LOC-055':{name:'Julio Roman Peluquería',rubro:'Peluquería',piso:'Subterráneo -1',local:'LOC-055',phone:'9 9333 6080',avail:false},
+  'LOC-056':{name:'Costuras Musa',rubro:'Costura',piso:'Subterráneo -1',local:'LOC-056',phone:'9 9084 1443',avail:false},
+  'LOC-059':{name:'Vestuario',rubro:'Vestuario',piso:'Subterráneo -1',local:'LOC-059',phone:'',avail:false},
+  'LOC-062':{name:'Me Visto Como Quiero',rubro:'Vestuario',piso:'Subterráneo -1',local:'LOC-062',phone:'9 4110 4975',avail:false},
+  'LOC-064':{name:'Antigüedades',rubro:'Antigüedades',piso:'Piso 1',local:'LOC-064',phone:'9 8289 1881',avail:false},
+  'LOC-067':{name:'Decoración',rubro:'Decoración',piso:'Piso 1',local:'LOC-067',phone:'9 9433 1353',avail:false},
+  'LOC-070':{name:'Platería Lo Castillo',rubro:'Platería & Antigüedades',piso:'Piso 1',local:'LOC-070',phone:'9 7989 3743',avail:false},
+  'LOC-074':{name:'Comercial Bonino',rubro:'Zapatos',piso:'Piso 1',local:'LOC-074',phone:'9 93334914',avail:false},
+  'LOC-077':{name:'Salón de Belleza',rubro:'Salón de Belleza',piso:'Piso 2',local:'LOC-077',phone:'9 9128 5927',avail:false},
+  'LOC-078':{name:'Comercial Santiago',rubro:'Zapatos',piso:'Piso 2',local:'LOC-078',phone:'9 4230 4023',avail:false},
+  'LOC-080':{name:'Violetta Vestuario',rubro:'Vestuario',piso:'Piso 2',local:'LOC-080',phone:'9 8902 4079',avail:false},
+  'LOC-081':{name:'Success Spa — Joyas',rubro:'Joyería',piso:'Piso 2',local:'LOC-081',phone:'9 8261 0799',avail:false},
+  'LOC-083':{name:'Peluquería Barov',rubro:'Peluquería',piso:'Piso 2',local:'LOC-083',phone:'9 7706 2040',avail:false},
+  'LOC-084':{name:'Talabartería',rubro:'Talabartería',piso:'Piso 2',local:'LOC-084',phone:'9 9312 9807',avail:false},
+  'LOC-086':{name:'Taller Orfebre',rubro:'Orfebrería',piso:'Piso 2',local:'LOC-086',phone:'9 9675 1344',avail:false},
+  'LOC-089':{name:'Zapatetes',rubro:'Zapatos',piso:'Piso 3',local:'LOC-089',phone:'9 9278 8655',avail:false},
+  'LOC-091':{name:'Centro Estética',rubro:'Estética',piso:'Piso 3',local:'LOC-091',phone:'9 8828 2924',avail:false},
+  'LOC-092':{name:'Vicenza Joyería',rubro:'Joyería',piso:'Piso 3',local:'LOC-092',phone:'9 9479 1584',avail:false},
+  'LOC-094':{name:'Dispensario Botánico',rubro:'Botánico & Bienestar',piso:'Piso 3',local:'LOC-094',phone:'968219437',avail:false},
+  'LOC-096':{name:'Taller Joyas',rubro:'Taller Orfebre',piso:'Piso 3',local:'LOC-096',phone:'9 9541 0279',avail:false},
+  'LOC-099':{name:'Taller Joyas Engarzador',rubro:'Taller Orfebre',piso:'Piso 3',local:'LOC-099',phone:'9 8542 2277',avail:false},
+  'LOC-100':{name:'Alfombras Persas Omid',rubro:'Alfombras',piso:'Subterráneo -1',local:'LOC-100',phone:'9 9744 1725',avail:false},
+  'LOC-102':{name:'Servicio Técnico Estufas',rubro:'Servicios',piso:'Subterráneo -1',local:'LOC-102',phone:'9 9991 6339',avail:false},
+  'LOC-105':{name:'Carlos Comuecan',rubro:'Arreglo de Zapatos',piso:'Subterráneo -1',local:'LOC-105',phone:'9 9483 9242',avail:false},
+  'LOC-107':{name:'Taller Norys',rubro:'Costura',piso:'Subterráneo -1',local:'LOC-107',phone:'9 8868 4244',avail:false},
+  'LOC-109':{name:'Lumina Home',rubro:'Decoración',piso:'Subterráneo -1',local:'LOC-109',phone:'9 9127 1867',avail:false},
+  'LOC-122':{name:'Librería Vitacura',rubro:'Librería',piso:'Subterráneo -1',local:'LOC-122',phone:'9 6463 4299',avail:false},
+  'LOC-123':{name:'Tienda Los Retoños',rubro:'Niños',piso:'Subterráneo -1',local:'LOC-123',phone:'2 2858 4393',avail:false},
+  'LOC-125':{name:'Costuras Carmen',rubro:'Costura',piso:'Subterráneo -1',local:'LOC-125',phone:'9 3057 9466',avail:false},
+  'LOC-127':{name:'Cerrajería',rubro:'Servicios',piso:'Subterráneo -1',local:'LOC-127',phone:'9 5713 3796',avail:false},
+  'LOC-128':{name:'Alejandro Caballero Peluquería',rubro:'Salón de Belleza',piso:'Subterráneo -1',local:'LOC-128',phone:'9 7248 0958',avail:false},
+  'LOC-131':{name:'Solarium',rubro:'Salón de Belleza',piso:'Subterráneo -1',local:'LOC-131',phone:'9 8331 3859',avail:false},
+  'LOC-132':{name:'República Gaucha',rubro:'Pastelería',piso:'Piso 1',local:'LOC-132',phone:'9 6441 7157',avail:false},
+  'LOC-138':{name:'Comercial Santiago',rubro:'Zapatos',piso:'Piso 1',local:'LOC-138',phone:'9 4230 4023',avail:false},
+  'LOC-140':{name:'Boutique Tiempo',rubro:'Vestuario',piso:'Piso 1',local:'LOC-140',phone:'9 92640083',avail:false},
+  'LOC-140-B':{name:'Hilo Noble',rubro:'Decoración',piso:'Subterráneo -1',local:'LOC-140B',phone:'9 9998 5775',avail:false},
+  'LOC-142':{name:'Mundo Patagon (2)',rubro:'Cuchillos',piso:'Subterráneo -1',local:'LOC-142',phone:'9 7806 5240',avail:false},
+  'LOC-144':{name:'La Josefa',rubro:'Zapatos',piso:'Piso 1',local:'LOC-144',phone:'+51950107658',avail:false},
+  'LOC-145':{name:'Comercial Bonino',rubro:'Zapatos',piso:'Piso 1',local:'LOC-145',phone:'9 93334914',avail:false},
+  'LOC-147':{name:'Joyas Ltda',rubro:'Joyería',piso:'Piso 2',local:'LOC-147',phone:'9 9419 7075',avail:false},
+  'LOC-148':{name:'The Phone House',rubro:'Telefonía',piso:'Piso 1',local:'LOC-148',phone:'',avail:false},
+  'LOC-149':{name:'Romans Express',rubro:'Vestuario',piso:'Piso 1',local:'LOC-149',phone:'9 9207 6088',avail:false},
+  'LOC-150A':{name:'Comercial Bonino',rubro:'Zapatos',piso:'Piso 1',local:'LOC-150A',phone:'9 9333 4914',avail:false},
+  'LOC-151A':{name:'Lo-Retta',rubro:'Vestuario',piso:'Piso 1',local:'LOC-151A',phone:'9 6184 1040',avail:false},
+  'LOC-152A':{name:'Direct Wines',rubro:'Licores & Vinos',piso:'Piso 1',local:'LOC-152A',phone:'',avail:false},
+  'LOC-152B':{name:'Cadis Joyas',rubro:'Joyería',piso:'Subterráneo -1',local:'LOC-152B',phone:'9 8934 2276',avail:false},
+  'LOC-156':{name:'Tienda Erika',rubro:'Vestuario',piso:'Piso 1',local:'LOC-156',phone:'9 9800 7337',avail:false},
+  'LOC-163':{name:'Sergio Godoy Villarreal',rubro:'Peluquería',piso:'Piso 2',local:'LOC-163',phone:'9 8685 8350',avail:false},
+  'LOC-164':{name:'Patitas y Colitas Pet & Spa',rubro:'Mascotas',piso:'Piso 2',local:'LOC-164',phone:'9 9389 1470',avail:false},
+  'LOC-165':{name:'Don Dog',rubro:'Mascotas',piso:'Piso 2',local:'LOC-165',phone:'9 5403 7990',avail:false},
+  'LOC-167':{name:'La Maestría Barbería',rubro:'Barbería',piso:'Piso 2',local:'LOC-167',phone:'9 7856 3947',avail:false},
+  'LOC-168':{name:'Veterinaria',rubro:'Veterinaria',piso:'Piso 2',local:'LOC-168',phone:'9 8384 6665',avail:false},
+  'LOC-169':{name:'Racoontronics',rubro:'Telefonía',piso:'Piso 2',local:'LOC-169',phone:'9 7726 7856',avail:false},
+  'LOC-171':{name:'Marcela Fernández Peluquería',rubro:'Peluquería',piso:'Piso 2',local:'LOC-171',phone:'9 9439 6208',avail:false},
+  'LOC-173':{name:'Cadis Joyas',rubro:'Joyería',piso:'Piso 2',local:'LOC-173',phone:'9 8934 2276',avail:false},
+  'LOC-177':{name:'Artículos Jockey',rubro:'Deportes',piso:'Piso 2',local:'LOC-177',phone:'9 8198 7572',avail:false},
+  'LOC-178':{name:'Gorizia Cafetería',rubro:'Cafetería',piso:'Piso 2',local:'LOC-178',phone:'9 9146 0179',avail:false},
+  'LOC-179':{name:'Peluquería Bon',rubro:'Peluquería',piso:'Piso 2',local:'LOC-179',phone:'9 9919 6922',avail:false},
+  'LOC-182':{name:'Direct Wines',rubro:'Licores',piso:'Piso 2',local:'LOC-182',phone:'',avail:false},
+  'LOC-184':{name:'MMOD Showroom',rubro:'Decoración',piso:'Piso 2',local:'LOC-184',phone:'9 9342 9656',avail:false},
+  'LOC-186':{name:'Franci Saravia',rubro:'Peluquería',piso:'Piso 2',local:'LOC-186',phone:'2 2208 7551',avail:false},
+  'LOC-192':{name:'Fiero Restaurant',rubro:'Restaurante',piso:'Piso 3',local:'LOC-192',phone:'9 9599 1505',avail:false},
+  'LOC-200':{name:'Timbercret',rubro:'Hogar y Decoración',piso:'Subterráneo -1',local:'LOC-200',phone:'9 9507 2525',avail:false},
+  'LOC-205':{name:'Miel Cruda',rubro:'Gastronomía',piso:'Piso 3',local:'LOC-205',phone:'9 9750 5392',avail:false},
+  'LOC-208':{name:'Karoma Restaurant',rubro:'Restaurante',piso:'Subterráneo -2',local:'LOC-208',phone:'9 9864 0100',avail:false},
+};
+
+// TABS
+document.querySelectorAll('.ftab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.floor-map').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    document.getElementById('floor-'+t.dataset.floor).classList.add('on');
+  });
+});
+
+// MODAL
+function openLocal(id){
+  const s=STORES[id];
+  if(!s)return;
+  document.getElementById('mcat').textContent=s.rubro;
+  document.getElementById('mname').textContent=s.name;
+  document.getElementById('mloc').textContent=`${s.piso} · ${s.local}`;
+  document.getElementById('mavail').style.display=s.avail?'block':'none';
+  document.getElementById('mgrid').innerHTML=`
+    <div class="mdi"><div class="mdi-l">Local</div><div class="mdi-v">${s.local}</div></div>
+    <div class="mdi"><div class="mdi-l">Piso</div><div class="mdi-v">${s.piso}</div></div>
+    <div class="mdi"><div class="mdi-l">Rubro</div><div class="mdi-v">${s.rubro}</div></div>
+    ${s.phone?`<div class="mdi"><div class="mdi-l">Teléfono</div><div class="mdi-v">${s.phone}</div></div>`:''}
+  `;
+  const pb=document.getElementById('mphone');
+  if(s.phone){pb.style.display='flex';pb.onclick=()=>window.location.href='tel:+56'+s.phone.replace(/\D/g,'');}
+  else pb.style.display='none';
+  document.getElementById('mo').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeMo(e){
+  if(e&&e.target!==document.getElementById('mo'))return;
+  document.getElementById('mo').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMo();});
+</script>
+</body>
+</html>
